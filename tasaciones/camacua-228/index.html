@@ -176,6 +176,18 @@ table.tq td{font-size:11px}
 
 .mapa-2col{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:start}
 .subhead{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#898781;margin:28px 0 12px}
+.rango{background:#fff;border:.5px solid #e1e0d9;border-radius:12px;padding:24px 26px;margin-top:20px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center}
+.rango-num{font-size:30px;font-weight:800;color:#1a7a4a;letter-spacing:-.5px;line-height:1.1;white-space:nowrap}
+.rango-sub{font-size:11.5px;color:#52514e;line-height:1.55;margin-top:6px}
+.rango-bar{position:relative;height:58px;margin:0 10px}
+.rango-track{position:absolute;left:0;right:0;top:16px;height:8px;border-radius:4px;background:#eceae3}
+.rango-zona{position:absolute;top:10px;height:20px;border-radius:6px}
+.rango-dot{position:absolute;top:9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0003}
+.rango-tick{position:absolute;top:38px;transform:translateX(-50%);font-size:9.5px;color:#898781}
+.rango-leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:11px;color:#52514e}
+.rango-leyenda span{display:inline-flex;align-items:center;gap:6px}
+.rango-leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px}
+@media(max-width:720px){.rango{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body>
@@ -247,7 +259,7 @@ table.tq td{font-size:11px}
       <div style="font-size:10px;color:#898781;margin-top:6px">Mediana de USD/m² de publicación por barrio · departamento usado · 5 ambientes · 09/12/2026</div></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="mapa-tabla-card hl"><div class="mapa-barrio-nombre">Flores · 4 ambientes</div><div class="mapa-row"><span>Promedio m²</span><span>USD 1.797</span></div><div class="mapa-row"><span>Mediana m²</span><span>USD 1.720</span></div><div class="mapa-row"><span>Mínimo m²</span><span>USD 659</span></div><div class="mapa-row"><span>Máximo m²</span><span>USD 3.262</span></div><div class="mapa-row"><span>Mediana valor</span><span>USD 188.000</span></div><div class="mapa-row"><span>Metraje prom.</span><span>117 m²</span></div><div class="mapa-row"><span>Cant. avisos</span><span>397</span></div></div><div class="mapa-tabla-card hl"><div class="mapa-barrio-nombre">Flores · 5 ambientes</div><div class="mapa-row"><span>Promedio m²</span><span>USD 1.598</span></div><div class="mapa-row"><span>Mediana m²</span><span>USD 1.536</span></div><div class="mapa-row"><span>Mínimo m²</span><span>USD 709</span></div><div class="mapa-row"><span>Máximo m²</span><span>USD 2.903</span></div><div class="mapa-row"><span>Mediana valor</span><span>USD 255.450</span></div><div class="mapa-row"><span>Metraje prom.</span><span>172 m²</span></div><div class="mapa-row"><span>Cant. avisos</span><span>86</span></div></div><div class="mapa-tabla-card"><div class="mapa-barrio-nombre">Caballito · 4 ambientes</div><div class="mapa-row"><span>Promedio m²</span><span>USD 2.430</span></div><div class="mapa-row"><span>Mediana m²</span><span>USD 2.216</span></div><div class="mapa-row"><span>Mínimo m²</span><span>USD 838</span></div><div class="mapa-row"><span>Máximo m²</span><span>USD 4.488</span></div><div class="mapa-row"><span>Mediana valor</span><span>USD 255.000</span></div><div class="mapa-row"><span>Metraje prom.</span><span>121 m²</span></div><div class="mapa-row"><span>Cant. avisos</span><span>933</span></div></div><div class="mapa-tabla-card"><div class="mapa-barrio-nombre">Caballito · 5 ambientes</div><div class="mapa-row"><span>Promedio m²</span><span>USD 2.478</span></div><div class="mapa-row"><span>Mediana m²</span><span>USD 2.131</span></div><div class="mapa-row"><span>Mínimo m²</span><span>USD 1.070</span></div><div class="mapa-row"><span>Máximo m²</span><span>USD 5.000</span></div><div class="mapa-row"><span>Mediana valor</span><span>USD 390.000</span></div><div class="mapa-row"><span>Metraje prom.</span><span>185 m²</span></div><div class="mapa-row"><span>Cant. avisos</span><span>203</span></div></div></div>
   </div>
-  <div class="note-box"><strong>Flores, no Caballito:</strong> la tasada está a pocas cuadras del límite, y el aviso actual la publica como "Caballito Sur". Pero para el comprador es Flores, y la diferencia es grande: la mediana de 4 ambientes es de USD 1.720/m² en Flores contra USD 2.216/m² en Caballito. Hoy la tasada pide USD 2.242/m², un valor de Caballito. Además, esas medianas incluyen edificios nuevos, con amenities y unidades más chicas; para un 4 ambientes de 35 años sin amenities, la referencia la marcan las reservas y los avisos parecidos de la zona.</div>
+  <div class="note-box"><strong>Flores, no Caballito:</strong> la tasada está a pocas cuadras del límite, y uno de sus avisos la publica como "Caballito Sur". Pero para el comprador es Flores, y la diferencia es grande: la mediana de 4 ambientes es de USD 1.720/m² en Flores contra USD 2.216/m² en Caballito. Hoy la tasada pide hasta USD 2.242/m², un valor de Caballito. Además, esas medianas incluyen edificios nuevos, con amenities y unidades más chicas; para un 4 ambientes de 35 años sin amenities, la referencia la marcan las reservas y los avisos parecidos de la zona.</div>
 </section>
 
 <!-- 03: COMPETENCIA -->
@@ -322,7 +334,7 @@ table.tq td{font-size:11px}
           <div class="foda-cell-label">◈ Oportunidades</div>
           <div class="foda-line"><span style="color:#1a7aff">◈</span> En 120 días se reservaron 12 departamentos de 4 y 5 ambientes a 300 m: el producto se mueve</div>
           <div class="foda-line"><span style="color:#1a7aff">◈</span> Financiación del propietario hasta USD 100.000 al 5% anual: suma compradores que no llegan con contado</div>
-          <div class="foda-line"><span style="color:#1a7aff">◈</span> Relanzar con un aviso nuevo, con datos correctos (m², antigüedad, sin amenities) y fotos actuales</div>
+          <div class="foda-line"><span style="color:#1a7aff">◈</span> Unificar los tres avisos en uno solo, con datos correctos (m², antigüedad, sin amenities) y fotos actuales</div>
           <div class="foda-line"><span style="color:#1a7aff">◈</span> La segunda cochera tiene valor propio: para familias con dos autos es un diferencial difícil de encontrar</div>
         </div>
         <div class="foda-cell foda-cell-d">
@@ -330,13 +342,14 @@ table.tq td{font-size:11px}
           <div class="foda-line"><span style="color:#b8860b">⚠</span> Cocina y baños de época: el comprador descuenta la actualización del precio</div>
           <div class="foda-line"><span style="color:#b8860b">⚠</span> Orientación oeste: sol fuerte por la tarde en verano</div>
           <div class="foda-line"><span style="color:#b8860b">⚠</span> Edificio sin amenities</div>
-          <div class="foda-line"><span style="color:#b8860b">⚠</span> Más de un año publicada a 8 visualizaciones por día: el comprador de la zona ya la vio y no la eligió</div>
+          <div class="foda-line"><span style="color:#b8860b">⚠</span> Más de un año publicada, con 8 visualizaciones por día en su mejor aviso: el comprador de la zona ya la vio y no la eligió</div>
         </div>
         <div class="foda-cell foda-cell-a">
           <div class="foda-cell-label">✗ Amenazas</div>
           <div class="foda-line"><span style="color:#c0392b">✗</span> El edificio en construcción enfrente va a cortar la vista abierta del frente</div>
-          <div class="foda-line"><span style="color:#c0392b">✗</span> Bonifacio 1971: mismo producto con 2 cocheras, más metros y baulera, a USD 6.000 más, y con el triple de visualizaciones</div>
+          <div class="foda-line"><span style="color:#c0392b">✗</span> Bonifacio 1971: mismo producto con 2 cocheras, más metros y baulera, a USD 6.000 más que su aviso más caro, y con el triple de visualizaciones</div>
           <div class="foda-line"><span style="color:#c0392b">✗</span> Precio actual en valores de Caballito: USD 2.242/m² contra una mediana de USD 1.720/m² en Flores</div>
+          <div class="foda-line"><span style="color:#c0392b">✗</span> Tres avisos a la vez, con dos precios y datos distintos: confunden al comprador y muestran una propiedad que no se vende</div>
           <div class="foda-line"><span style="color:#c0392b">✗</span> 281 departamentos de 3 dormitorios o más en venta a 300 metros</div>
         </div>
       </div>
@@ -375,15 +388,20 @@ table.tq td{font-size:11px}
       <div class="viz-stat"><span class="viz-num">1,2</span><span class="viz-label">Visitas pres./sem.</span></div>
     </div>
   </div>
-  <div class="subhead">La tasada frente a su competidor directo</div>
-  <div class="table-wrap" style="max-width:760px">
-    <table class="tq" style="min-width:560px">
-      <thead><tr><th>Aviso</th><th style="text-align:right">Precio</th><th style="text-align:right">m² pond.</th><th style="text-align:right">Cocheras</th><th style="text-align:right">Días</th><th style="text-align:right">👁 Viz/día</th></tr></thead>
-      <tbody><tr class="hl-row"><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/dueno-vende-piso-de-categoria-con-dos-cocheras-fijas-51217279.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Camacuá 228 · dueño directo</a></td><td style="text-align:right;font-weight:700">USD 289.000</td><td style="text-align:right">128,9</td><td style="text-align:right">2</td><td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">+1 año</span></td><td style="text-align:right;font-weight:700;color:#c0392b">8,0</td></tr>
-      <tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-piso-4-ambientes-baulera-y-2-cocheras-cubiertas-60459650.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Bonifacio 1971 · inmobiliaria</a></td><td style="text-align:right;font-weight:700">USD 295.000</td><td style="text-align:right">148,0</td><td style="text-align:right">2 + baulera</td><td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">55 días</span></td><td style="text-align:right;font-weight:700;color:#1a7a4a">23,5</td></tr></tbody>
+  <div class="subhead">El mismo departamento, tres avisos</div>
+  <div class="table-wrap" style="max-width:820px">
+    <table class="tq" style="min-width:600px">
+      <thead><tr><th>Aviso</th><th>Publica</th><th>Qué dice</th><th style="text-align:right">Precio</th><th style="text-align:right">Días</th><th style="text-align:right">👁 Viz/día</th></tr></thead>
+      <tbody><tr class="hl-row"><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/dueno-vende-piso-de-categoria-con-dos-cocheras-fijas-51217279.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Aviso 1 · dueño directo</a></td><td style="color:#52514e">Dueño directo</td><td style="color:#52514e;font-size:11px">140 m² cub. · 6 amb. · 20 años</td>
+<td style="text-align:right;font-weight:700">USD 289.000</td><td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">+1 año</span></td>
+<td style="text-align:right;font-weight:700;color:#c0392b">8,0</td></tr><tr class="hl-row"><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-de-departamento-6-ambientes-en-flores-57174691.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Aviso 2 · inmobiliaria</a></td><td style="color:#52514e">Cabildo 500</td><td style="color:#52514e;font-size:11px">150/160 m² · 6 amb. · 25 años</td>
+<td style="text-align:right;font-weight:700">USD 289.000</td><td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">+1 año</span></td>
+<td style="text-align:right;font-weight:700;color:#c0392b">4,9</td></tr><tr class="hl-row"><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-piso-con-amplio-balcon-departamento-4-ambientes-54963127.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Aviso 3 · inmobiliaria</a></td><td style="color:#52514e">Olivas Propiedades</td><td style="color:#52514e;font-size:11px">130/140 m² · 4 amb. · 30 años</td>
+<td style="text-align:right;font-weight:700">USD 265.000</td><td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">+1 año</span></td>
+<td style="text-align:right;font-weight:700;color:#c0392b">5,2</td></tr></tbody>
     </table>
   </div>
-  <div class="note-box"><strong>El comprador ya eligió dónde mirar:</strong> la tasada recibe 8 visualizaciones por día, lejos de las 20 que se necesitan incluso después del quinto mes. A pocas cuadras, Bonifacio 1971 ofrece lo mismo (4 ambientes con dependencia, suite con vestidor y dos cocheras) con 19 m² ponderados más y baulera, por USD 6.000 más, y se ve casi tres veces más. Con el precio actual, la tasada le hace de vidriera a su competidor.</div>
+  <div class="note-box"><strong>Más avisos no son más compradores:</strong> las visualizaciones de los tres avisos no se suman. Quien busca un 4 ambientes en Flores ve el mismo departamento tres veces, publicado por distintas personas: es la misma gente mirando lo mismo. Y lo que ve no ayuda: dos precios (USD 265.000 y 289.000), de 130 a 150 m² cubiertos, de 20 a 30 años, 4 o 6 ambientes y amenities que el edificio no tiene. Eso genera desconfianza, deja a la propiedad expuesta como una que no se vende y empuja al comprador a ofertar más bajo. Ningún aviso, ni siquiera el mejor (8 por día), se acerca a lo necesario. Mientras tanto, a pocas cuadras, Bonifacio 1971 —el mismo producto con dos cocheras— genera 23,5 visualizaciones por día con un solo aviso.</div>
 </section>
 
 <!-- 06: QUÉ SE RESERVÓ -->
@@ -404,7 +422,7 @@ table.tq td{font-size:11px}
         <div class="prop-card-m2">122 m² cub. / 131 m² tot. · 1 cochera · USD 1.763/m² pond. · publicación</div>
         <div class="prop-card-specs"><span class="spec">4° piso al frente</span><span class="spec">3 dorm. + dependencia</span><span class="spec">Baño + toilette</span><span class="spec">Cochera y baulera</span></div>
         <div class="prop-card-desc"><strong>Directorio 1900.</strong> Semipiso a una cuadra de Plaza Misericordia, con balcón corrido, cochera y baulera. Es el techo de las reservas de 4 ambientes: se reservó publicado a USD 1.763/m², con una sola cochera.</div>
-        <div class="prop-card-meta"><span class="meta-pill">Bueno</span><span class="meta-pill">Reserva 14/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/reservas/71719ce6-3b90-4c44-b836-694b7d2ea7f3" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
+        <div class="prop-card-meta"><span class="meta-pill">Bueno</span><span class="meta-pill">Reserva 14/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/f/s355XmLh" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
       </div>
     </div><div class="prop-card">
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/98/92/41/720x532/2074477937.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/98/92/41/720x532/2074477823.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/98/92/41/720x532/2074477697.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
@@ -414,7 +432,7 @@ table.tq td{font-size:11px}
         <div class="prop-card-m2">129 m² cub. / 145 m² tot. · 1 cochera · USD 1.719/m² pond. · publicación</div>
         <div class="prop-card-specs"><span class="spec">6° piso · piso completo</span><span class="spec">3 dorm. + escritorio</span><span class="spec">2 baños</span><span class="spec">Cochera</span></div>
         <div class="prop-card-desc"><strong>Av. J. B. Alberdi 2100.</strong> Piso completo sobre Alberdi, entre Camacuá y Bonorino: a metros de la tasada. Se reservó publicado a USD 230.000 con una cochera y para reciclar. Es la referencia más cercana.</div>
-        <div class="prop-card-meta"><span class="meta-pill">A reciclar</span><span class="meta-pill">Reserva 09/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/reservas/69862111-2e8c-4473-86bd-8f264b47f404" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
+        <div class="prop-card-meta"><span class="meta-pill">A reciclar</span><span class="meta-pill">Reserva 09/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/f/AdTtER3_" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
       </div>
     </div><div class="prop-card">
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/81/27/08/720x532/2070318202.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/81/27/08/720x532/2070318154.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/81/27/08/720x532/2070317873.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
@@ -424,7 +442,7 @@ table.tq td{font-size:11px}
         <div class="prop-card-m2">116 m² cub. / 136 m² tot. · 1 cochera · USD 1.549/m² pond. · publicación</div>
         <div class="prop-card-specs"><span class="spec">Frente oeste</span><span class="spec">3 dorm. (suite) + dep.</span><span class="spec">Losa radiante · DVH</span><span class="spec">Cochera y baulera</span></div>
         <div class="prop-card-desc"><strong>Membrillar 300.</strong> Cuatro ambientes con dependencia, cochera y baulera, con cocina y baños modernizados, DVH y losa radiante. Mejor estado que la tasada, y se reservó publicado a USD 1.549/m².</div>
-        <div class="prop-card-meta"><span class="meta-pill">Muy bueno</span><span class="meta-pill">Reserva 04/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/reservas/c9fcfad4-abf4-4bcb-bbb0-4c1aca9d4a07" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
+        <div class="prop-card-meta"><span class="meta-pill">Muy bueno</span><span class="meta-pill">Reserva 04/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/f/IciLn9fM" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
       </div>
     </div><div class="prop-card">
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/68/34/83/720x532/2067171011.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/68/34/83/720x532/2067170843.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/68/34/83/720x532/2067170721.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
@@ -434,47 +452,57 @@ table.tq td{font-size:11px}
         <div class="prop-card-m2">150 m² cub. / 161 m² tot. · 1 cochera · USD 1.292/m² pond. · publicación</div>
         <div class="prop-card-specs"><span class="spec">2° piso al frente</span><span class="spec">3 dorm. + dependencia</span><span class="spec">3 baños</span><span class="spec">Cochera</span></div>
         <div class="prop-card-desc"><strong>Pasaje Timbó 1800.</strong> Piso grande de 150 m² cubiertos, con balcón corrido y cochera, a una cuadra de Rivadavia y Boyacá. Más metros y piso más bajo: se reservó publicado a menos de USD 1.300/m².</div>
-        <div class="prop-card-meta"><span class="meta-pill">Bueno</span><span class="meta-pill">Reserva 19/08/2026</span><a class="meta-pill" href="https://mistasaciones.com/reservas/5137dfdf-a0e7-4f9f-88f1-1535c14d9d4f" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
+        <div class="prop-card-meta"><span class="meta-pill">Bueno</span><span class="meta-pill">Reserva 19/08/2026</span><a class="meta-pill" href="https://mistasaciones.com/f/jdhHMIDT" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
       </div>
-    </div><div class="prop-card">
-      <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/95/40/60/720x532/2073637833.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/95/40/60/720x532/2073637690.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/95/40/60/720x532/2073637729.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
-      <div class="prop-card-body">
-        <span class="prop-card-tag tag-vendida">✓ Reservada</span><span class="prop-card-tag tag-edificio" style="margin-left:6px">Otro producto</span>
-        <div class="prop-card-precio">USD 218.000</div>
-        <div class="prop-card-m2">94 m² cub. / 107 m² tot. · 1 cochera · USD 2.227/m² pond. · publicación</div>
-        <div class="prop-card-specs"><span class="spec">7° piso · N-O</span><span class="spec">3 dorm. + dependencia</span><span class="spec">2 baños</span><span class="spec">Cochera y baulera</span></div>
-        <div class="prop-card-desc"><strong>Membrillar 100.</strong> Cuatro ambientes más chico (94 m² cubiertos), en piso alto con orientación norte. Por metro cuadrado queda muy arriba del resto: un depto chico no traslada su valor por metro a uno de 125 m².</div>
-        <div class="prop-card-meta"><span class="meta-pill">Bueno</span><span class="meta-pill">Reserva 11/09/2026</span><a class="meta-pill" href="https://mistasaciones.com/reservas/371ebc5f-6d08-4d3f-9345-11a0c171bf96" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver ficha ↗</a></div>
+    </div>
+  </div>
+  <div class="rango">
+    <div>
+      <div class="chart-eyebrow" style="margin-bottom:6px">Lo que convalidó el mercado</div>
+      <div class="rango-num">USD 1.549 – 1.763</div>
+      <div class="rango-sub">por m² ponderado: lo que se pedía por los 4 ambientes con dependencia y <strong>una</strong> cochera que se reservaron (Directorio, Alberdi y Membrillar 300)</div>
+    </div>
+    <div>
+      <div class="rango-bar">
+        <div class="rango-track"></div>
+        <div class="rango-zona" style="left:16.6%;width:23.7%;background:#1a7a4a33;border:1.5px solid #1a7a4a"></div>
+        <div class="rango-zona" style="left:72.9%;width:20.7%;background:#c0392b22;border:1.5px dashed #c0392b"></div>
+        <div class="rango-dot" style="left:50.4%;background:#1a7aff">★</div>
+        <div class="rango-dot" style="left:56.0%;background:#b8860b">1</div>
+        <div class="rango-dot" style="left:65.9%;background:#b8860b">2</div>
+        <div class="rango-tick" style="left:0%">1.400</div><div class="rango-tick" style="left:22.2%">1.600</div><div class="rango-tick" style="left:44.4%">1.800</div><div class="rango-tick" style="left:66.7%">2.000</div><div class="rango-tick" style="left:88.9%">2.200</div>
       </div>
-    </div><div class="prop-card" style="display:flex;flex-direction:column;justify-content:center;padding:24px 22px;background:#f9f8f5">
-      <div class="chart-eyebrow">Resumen de las reservas</div>
-      <div style="font-size:30px;font-weight:700;color:#1a7aff;margin:6px 0 2px">USD 1.549 – 1.763</div>
-      <div style="font-size:12px;color:#52514e;line-height:1.6">por m² ponderado: el rango en que se reservaron los 4 ambientes con dependencia y <strong>una</strong> cochera de la zona (Directorio, Alberdi y Membrillar 300). Valores de publicación: el cierre suele quedar por debajo.</div>
-      <div style="font-size:12px;color:#52514e;line-height:1.6;margin-top:10px">La tasada hoy pide <strong style="color:#c0392b">USD 2.242/m²</strong>.</div>
+      <div class="rango-leyenda">
+        <span><i style="background:#1a7a4a33;border:1.5px solid #1a7a4a"></i>Reservas con 1 cochera · 1.549–1.763</span>
+        <span><i style="background:#1a7aff;border-radius:50%"></i><strong>Publicación sugerida · 1.854</strong></span>
+        <span><i style="background:#b8860b;border-radius:50%"></i>1 · Camacuá 144, 1 cochera · 1.904</span>
+        <span><i style="background:#b8860b;border-radius:50%"></i>2 · Bonifacio 1971, 2 cocheras · 1.993</span>
+        <span><i style="background:#c0392b22;border:1.5px dashed #c0392b"></i>Avisos actuales de la tasada · 2.056–2.242</span>
+      </div>
     </div>
   </div>
   <div class="subhead">Reservadas — detalle</div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Dirección</th><th>Estado</th><th style="text-align:right">Precio</th><th style="text-align:right">m² pond.</th><th style="text-align:right">USD/m² pond.</th><th>Nota</th></tr></thead>
-      <tbody><tr><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/71719ce6-3b90-4c44-b836-694b7d2ea7f3" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Directorio 1900</a></td><td style="color:#52514e">Reservada</td>
+      <tbody><tr><td style="font-weight:600"><a href="https://mistasaciones.com/f/s355XmLh" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Directorio 1900</a></td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 219.900<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">124,7</td>
-<td style="text-align:right;color:#52514e">1.763</td><td style="color:#52514e;font-size:11px">Techo · 1 cochera</td></tr><tr class="hl-row"><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/69862111-2e8c-4473-86bd-8f264b47f404" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Av. J. B. Alberdi 2100</a></td><td style="color:#52514e">Reservada</td>
+<td style="text-align:right;color:#52514e">1.763</td><td style="color:#52514e;font-size:11px">Techo · 1 cochera</td></tr><tr class="hl-row"><td style="font-weight:600"><a href="https://mistasaciones.com/f/AdTtER3_" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Av. J. B. Alberdi 2100</a></td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 230.000<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">133,8</td>
-<td style="text-align:right;color:#52514e">1.719</td><td style="color:#52514e;font-size:11px">A reciclar · avenida · a metros</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/c9fcfad4-abf4-4bcb-bbb0-4c1aca9d4a07" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Membrillar 300</a></td><td style="color:#52514e">Reservada</td>
+<td style="text-align:right;color:#52514e">1.719</td><td style="color:#52514e;font-size:11px">A reciclar · avenida · a metros</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/f/IciLn9fM" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Membrillar 300</a></td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 189.000<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">122,0</td>
-<td style="text-align:right;color:#52514e">1.549</td><td style="color:#52514e;font-size:11px">Modernizado · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/5137dfdf-a0e7-4f9f-88f1-1535c14d9d4f" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Pasaje Timbó 1800</a></td><td style="color:#52514e">Reservada</td>
+<td style="text-align:right;color:#52514e">1.549</td><td style="color:#52514e;font-size:11px">Modernizado · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/f/jdhHMIDT" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Pasaje Timbó 1800</a></td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 198.000<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">153,3</td>
-<td style="text-align:right;color:#52514e">1.292</td><td style="color:#52514e;font-size:11px">Piso de precio · piso bajo</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/371ebc5f-6d08-4d3f-9345-11a0c171bf96" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Membrillar 100</a></td><td style="color:#52514e">Reservada</td>
+<td style="text-align:right;color:#52514e">1.292</td><td style="color:#52514e;font-size:11px">Piso de precio · piso bajo</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/f/cF0pqG81" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Membrillar 100</a></td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 218.000<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">97,9</td>
-<td style="text-align:right;color:#52514e">2.227</td><td style="color:#52514e;font-size:11px">Más chico · otro producto</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/97c7a1e2-7115-4d9b-b245-8e575ae3c320" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Camacuá 100</a></td><td style="color:#52514e">Reservada</td>
+<td style="text-align:right;color:#52514e">2.227</td><td style="color:#52514e;font-size:11px">Más chico · otro producto</td></tr><tr><td style="font-weight:600">Camacuá 100</td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 179.000<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">153,2</td>
-<td style="text-align:right;color:#52514e">1.168</td><td style="color:#52514e;font-size:11px">Terraza de 95 m² · otro producto</td></tr><tr><td style="font-weight:600"><a href="https://mistasaciones.com/reservas/2faef9b3-1182-429a-9bc3-96d138aaff41" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Lautaro 400</a></td><td style="color:#52514e">Reservada</td>
+<td style="text-align:right;color:#52514e">1.168</td><td style="color:#52514e;font-size:11px">Terraza de 95 m² · otro producto</td></tr><tr><td style="font-weight:600">Lautaro 400</td><td style="color:#52514e">Reservada</td>
 <td style="text-align:right;font-weight:700">USD 209.900<div style="font-size:9.5px;font-weight:500;color:#898781">publicación</div></td><td style="text-align:right;color:#52514e">174,4</td>
 <td style="text-align:right;color:#52514e">1.204</td><td style="color:#52514e;font-size:11px">Dos deptos (3 + 2 amb.) en bloque · no comparable</td></tr></tbody>
     </table>
   </div>
-  <div class="note-box"><strong>Lo que el mercado convalidó:</strong> los cuatro ambientes con dependencia y una cochera que se reservaron en la zona estaban publicados entre USD 1.549 y 1.763/m². El más cercano, Alberdi 2100, a metros de la tasada, se reservó publicado a USD 230.000 con una cochera y para reciclar. Los pisos más grandes o en piso bajo (Timbó, Lautaro) se reservaron por debajo de USD 1.300/m². La tasada pide hoy USD 2.242/m²: por encima de todas, incluso del depto mucho más chico de Membrillar 100.</div>
+  <div class="note-box"><strong>Lo que el mercado convalidó:</strong> los cuatro ambientes con dependencia y una cochera que se reservaron en la zona estaban publicados entre USD 1.549 y 1.763/m². El más cercano, Alberdi 2100, a metros de la tasada, se reservó publicado a USD 230.000 con una cochera y para reciclar. Los pisos más grandes o en piso bajo (Timbó, Lautaro) se reservaron por debajo de USD 1.300/m². La tasada pide hoy hasta USD 2.242/m²: por encima de todas, incluso del depto mucho más chico de Membrillar 100.</div>
   <div class="subhead">Cuánto se mueve este producto</div>
   <div class="zona-stats">
     <div class="zona-stat"><div class="zona-num">17</div><div class="zona-desc">reservas de <strong>2 y 3 ambientes</strong> a 300 m, en los últimos 120 días</div></div>
@@ -512,9 +540,9 @@ table.tq td{font-size:11px}
     </div>
     </div>
     <div class="tri-text-col">
-      <div class="tri-item"><div class="tri-pct" style="color:#c0392b">+20% — No consultan</div><div class="tri-desc">Aquí está hoy la tasada: a USD 289.000 (2.242/m²) pide más por metro que cualquier comparable de su tamaño, y se ve 8 veces por día.</div></div>
-      <div class="tri-item"><div class="tri-pct" style="color:#6a3a8a">~15% — Consultan, no visitan</div><div class="tri-desc">Aquí están Granaderos 38 y Directorio 2100: se ven entre 10 y 11 veces por día, pero llevan dos y tres meses publicados.</div></div>
-      <div class="tri-item"><div class="tri-pct" style="color:#1F4E79">~10% — Visitan, no ofertan</div><div class="tri-desc">Yerbal 2000, Fray Luis Beltrán y Ramón Falcón atraen interés (12 a 15 viz/día) y el comprador visita, pero compara con lo que hay alrededor.</div></div>
+      <div class="tri-item"><div class="tri-pct" style="color:#c0392b">+20% — No consultan</div><div class="tri-desc">Aquí está hoy la tasada: entre USD 265.000 y 289.000 pide más por metro que cualquier comparable de su tamaño, y ninguno de sus tres avisos pasa de 8 visualizaciones por día.</div></div>
+      <div class="tri-item"><div class="tri-pct" style="color:#6a3a8a">~15% — Consultan, no visitan</div><div class="tri-desc">Aquí está Camacuá 144, sobre la misma calle: a USD 255.000 con una cochera, se ve 6 veces por día y lleva más de siete meses publicado.</div></div>
+      <div class="tri-item"><div class="tri-pct" style="color:#1F4E79">~10% — Visitan, no ofertan</div><div class="tri-desc">Yerbal 2000, Fray Luis Beltrán 58 y Granaderos 38 atraen interés (10 a 15 viz/día) y el comprador visita, pero compara con lo que hay alrededor.</div></div>
       <div class="tri-item"><div class="tri-pct" style="color:#1a7a4a">~5% — Zona objetivo</div><div class="tri-desc"><strong>Consultan, visitan y hacen ofertas.</strong> Aquí está Bonifacio 1971: el mismo producto con dos cocheras, con 23,5 visualizaciones por día. Es el aviso que hay que vencer.</div></div>
     </div>
   </div>
@@ -526,7 +554,7 @@ table.tq td{font-size:11px}
     <span class="sec-num">08</span>
     <div>
       <div class="sec-titulo"><strong>Qué hay en venta</strong> hoy</div>
-      <div class="sec-desc">4 y 5 ambientes con dependencia · Flores y límite con Caballito · Diciembre 2026</div>
+      <div class="sec-desc">4 y 5 ambientes con dependencia y cochera · entre USD 210.000 y 295.000 · Flores y límite con Caballito · Diciembre 2026</div>
     </div>
   </div>
   <div class="subhead" style="margin-top:0">La tasada y su competidor directo</div>
@@ -534,11 +562,11 @@ table.tq td{font-size:11px}
     <div class="prop-card" style="border-color:#e8c070">
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/51/21/72/79/720x532/2008330305.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/51/21/72/79/720x532/1856531437.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/51/21/72/79/720x532/2008330302.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
       <div class="prop-card-body">
-        <span class="prop-card-tag tag-edificio">La tasada · aviso actual</span>
-        <div class="prop-card-precio">USD 289.000</div>
+        <span class="prop-card-tag tag-edificio">La tasada · 3 avisos</span>
+        <div class="prop-card-precio">USD 265.000 – 289.000</div>
         <div class="prop-card-m2">~125 m² cub. / 138 m² tot. · con 2 cocheras · USD 2.242/m² pond.</div>
         <div class="prop-card-specs"><span class="spec">5° piso al frente</span><span class="spec">3 dorm. (suite c/ vestidor) + dep.</span><span class="spec">Baño + toilette</span><span class="spec">2 cocheras fijas</span></div>
-        <div class="prop-card-desc"><strong>Camacuá 228.</strong> Dueño directo, publicado hace más de un año. El aviso tiene datos que no coinciden con la unidad (140 m² todos cubiertos, 20 años, SUM y terraza) y la ubica en Caballito Sur.</div>
+        <div class="prop-card-desc"><strong>Camacuá 228.</strong> Publicada tres veces hace más de un año: el dueño y una inmobiliaria a USD 289.000, otra inmobiliaria a USD 265.000. Cada aviso dice algo distinto (de 130 a 150 m² cubiertos, de 20 a 30 años, 4 o 6 ambientes, con SUM y terraza que no tiene).</div>
         <div class="prop-card-meta"><span class="meta-pill dias-alto">+1 año</span><span class="meta-pill" style="background:#fdecea;border-color:#f0b0a0;color:#b71c1c">8,0 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/dueno-vende-piso-de-categoria-con-dos-cocheras-fijas-51217279.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
       </div>
     </div>
@@ -549,7 +577,7 @@ table.tq td{font-size:11px}
         <div class="prop-card-precio">USD 295.000</div>
         <div class="prop-card-m2">145 m² cub. / 155 m² tot. · con 2 cocheras · USD 1.993/m² pond.</div>
         <div class="prop-card-specs"><span class="spec">6° piso al frente</span><span class="spec">3 dorm. (suite c/ vestidor) + dep.</span><span class="spec">2 baños + 2 toilettes</span><span class="spec">2 cocheras + baulera</span></div>
-        <div class="prop-card-desc"><strong>Bonifacio 1971.</strong> El competidor directo: cuatro ambientes con dependencia, suite con vestidor y <strong>dos cocheras cubiertas</strong>, a pocas cuadras. Tiene 19 m² ponderados más y baulera, y pide apenas USD 6.000 más que la tasada. Es el aviso más visto del relevamiento.</div>
+        <div class="prop-card-desc"><strong>Bonifacio 1971.</strong> El competidor directo: cuatro ambientes con dependencia, suite con vestidor y <strong>dos cocheras cubiertas</strong>, a pocas cuadras. Tiene 19 m² ponderados más y baulera, y pide apenas USD 6.000 más que el aviso más caro de la tasada. Es el aviso más visto del relevamiento.</div>
         <div class="prop-card-meta"><span class="meta-pill dias-ok">55 días</span><span class="meta-pill" style="background:#edf7f1;border-color:#9fd4b6;color:#1a5a2a">23,5 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-piso-4-ambientes-baulera-y-2-cocheras-cubiertas-60459650.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
       </div>
     </div>
@@ -567,26 +595,6 @@ table.tq td{font-size:11px}
         <div class="prop-card-meta"><span class="meta-pill dias-ok">24 días</span><span class="meta-pill" style="background:#fff8e1;border-color:#e8d080;color:#7d5a00">15,3 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-piso-de-categoria-4-ambientes-131-60720761.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
       </div>
     </div><div class="prop-card">
-      <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/77/31/55/720x532/2094026822.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/77/31/55/720x532/2094026583.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/77/31/55/720x532/2094026695.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
-      <div class="prop-card-body">
-        <span class="prop-card-tag tag-venta">En venta</span>
-        <div class="prop-card-precio">USD 195.000</div>
-        <div class="prop-card-m2">147 m² cub. / 171 m² tot. · con cochera · USD 1.265/m² pond.</div>
-        <div class="prop-card-specs"><span class="spec">7° piso al frente</span><span class="spec">4 dorm. + dependencia</span><span class="spec">Baño + toilette</span><span class="spec">Cochera</span></div>
-        <div class="prop-card-desc"><strong>R. Falcón 2300.</strong> Cinco ambientes con dependencia, dos balcones corridos y cochera, en Ramón Falcón y Membrillar. Recién publicado y con más metros, a USD 94.000 menos que lo que hoy pide la tasada.</div>
-        <div class="prop-card-meta"><span class="meta-pill dias-ok">19 días</span><span class="meta-pill" style="background:#fff8e1;border-color:#e8d080;color:#7d5a00">14,5 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-5-ambientes-en-flores-60773155.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
-      </div>
-    </div><div class="prop-card">
-      <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/48/31/15/720x532/2086594906.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/48/31/15/720x532/2086594908.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/48/31/15/720x532/2086594895.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
-      <div class="prop-card-body">
-        <span class="prop-card-tag tag-venta">En venta</span>
-        <div class="prop-card-precio">USD 214.990</div>
-        <div class="prop-card-m2">110 m² cub. / 123 m² tot. · con cochera · USD 1.888/m² pond.</div>
-        <div class="prop-card-specs"><span class="spec">Al frente · Flores Norte</span><span class="spec">3 dorm.</span><span class="spec">2 baños + toilette</span><span class="spec">Cochera y baulera</span></div>
-        <div class="prop-card-desc"><strong>Fray Luis Beltrán 60.</strong> Dueño directo, refaccionado a nuevo y listo para entrar, con cochera y baulera. Más chico que la tasada pero en mejor estado: lo que se pide por un 4 ambientes renovado.</div>
-        <div class="prop-card-meta"><span class="meta-pill dias-ok">51 días</span><span class="meta-pill" style="background:#fff8e1;border-color:#e8d080;color:#7d5a00">14,2 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-dueno-vende-4-ambientes-con-cochera-y-baulera-60483115.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
-      </div>
-    </div><div class="prop-card">
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/39/04/75/720x532/2092425691.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/39/04/75/720x532/2092425695.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/39/04/75/720x532/2092425706.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
       <div class="prop-card-body">
         <span class="prop-card-tag tag-venta">En venta</span>
@@ -595,26 +603,6 @@ table.tq td{font-size:11px}
         <div class="prop-card-specs"><span class="spec">7° piso al frente</span><span class="spec">3 dorm. + dependencia</span><span class="spec">3 baños</span><span class="spec">Cochera y baulera</span></div>
         <div class="prop-card-desc"><strong>Fray Luis Beltrán 58.</strong> Mismo edificio que el anterior, en un 7° piso con orientación este, dependencia, palier privado, cochera y baulera. Producto parecido a la tasada con una cochera y 15 m² ponderados menos.</div>
         <div class="prop-card-meta"><span class="meta-pill dias-ok">63 días</span><span class="meta-pill" style="background:#fff8e1;border-color:#e8d080;color:#7d5a00">12,0 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-4-ambientes-flores-norte-60390475.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
-      </div>
-    </div><div class="prop-card">
-      <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/52/44/99/78/720x532/2063639869.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/52/44/99/78/720x532/2063639823.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/52/44/99/78/720x532/2063639793.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
-      <div class="prop-card-body">
-        <span class="prop-card-tag tag-venta">En venta</span>
-        <div class="prop-card-precio">USD 185.000</div>
-        <div class="prop-card-m2">128 m² cub. / 144 m² tot. · con cochera · USD 1.393/m² pond.</div>
-        <div class="prop-card-specs"><span class="spec">Al frente · NE</span><span class="spec">3 dorm. + dependencia</span><span class="spec">2 baños + toilette</span><span class="spec">Guardacoche</span></div>
-        <div class="prop-card-desc"><strong>Granaderos 100.</strong> Cuatro ambientes con dependencia del mismo tamaño que la tasada, entre Rivadavia y Yerbal, con espacio guardacoche. Más de un año publicado aun a menos de USD 1.400/m².</div>
-        <div class="prop-card-meta"><span class="meta-pill dias-alto">+1 año</span><span class="meta-pill" style="background:#fdecea;border-color:#f0b0a0;color:#b71c1c">11,7 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-4-ambientes.-granaderos-al-100-52449978.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
-      </div>
-    </div><div class="prop-card">
-      <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/09/97/33/720x532/2077163720.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/09/97/33/720x532/2077163687.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/09/97/33/720x532/2077163709.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
-      <div class="prop-card-body">
-        <span class="prop-card-tag tag-venta">En venta</span>
-        <div class="prop-card-precio">USD 215.000</div>
-        <div class="prop-card-m2">95 m² cub. / 110 m² tot. · sin cochera · USD 2.161/m² pond.</div>
-        <div class="prop-card-specs"><span class="spec">Al frente · balcón aterrazado</span><span class="spec">3 dorm. + dependencia</span><span class="spec">2 baños + toilette</span><span class="spec">Sin cochera</span></div>
-        <div class="prop-card-desc"><strong>Av. Directorio 2100.</strong> Cuatro ambientes con dependencia junto a Plaza Misericordia, sin cochera (se ofrece aparte). Más chico y sin cochera, pide casi lo mismo que la tasada: por eso queda alto por metro.</div>
-        <div class="prop-card-meta"><span class="meta-pill dias-med">93 días</span><span class="meta-pill" style="background:#fdecea;border-color:#f0b0a0;color:#b71c1c">11,1 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-deptartamento-4-ambientes-con-dependencias-60099733.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
       </div>
     </div><div class="prop-card">
       <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/15/52/77/720x532/2078875069.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/15/52/77/720x532/2078875053.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/60/15/52/77/720x532/2078875072.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
@@ -626,6 +614,16 @@ table.tq td{font-size:11px}
         <div class="prop-card-desc"><strong>Granaderos 38.</strong> Cinco ambientes con dependencia de 171 m² cubiertos, con cochera y baulera. Con casi 50 m² más que la tasada, pide USD 44.000 menos.</div>
         <div class="prop-card-meta"><span class="meta-pill dias-ok">69 días</span><span class="meta-pill" style="background:#fdecea;border-color:#f0b0a0;color:#b71c1c">10,5 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-piso-en-venta-5-amb-mas-dependencia-cochera-y-baulera-60155277.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
       </div>
+    </div><div class="prop-card">
+      <div class="pf-row" style="grid-template-columns:repeat(3,1fr)"><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/06/67/04/720x532/2051697308.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/06/67/04/720x532/2051697314.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div><div class="pf-cell"><img src="https://imgar.zonapropcdn.com/avisos/1/00/59/06/67/04/720x532/2051697311.jpg" alt="" loading="lazy" onerror="this.parentElement.style.background='#e8edf2'"></div></div>
+      <div class="prop-card-body">
+        <span class="prop-card-tag tag-venta">En venta</span><span class="prop-card-tag tag-edificio" style="margin-left:6px">Misma calle</span>
+        <div class="prop-card-precio">USD 255.000</div>
+        <div class="prop-card-m2">130 m² cub. / 143 m² tot. · con cochera · USD 1.904/m² pond.</div>
+        <div class="prop-card-specs"><span class="spec">4° piso al frente · O</span><span class="spec">3 dorm. + dependencia</span><span class="spec">2 baños + toilette</span><span class="spec">Cochera y baulera</span></div>
+        <div class="prop-card-desc"><strong>Camacuá 144.</strong> Semipiso sobre la misma calle, a una cuadra, en excelente estado, con cochera y baulera. Pide USD 255.000 con una sola cochera y lleva más de siete meses publicado, con 6 visualizaciones por día: el mercado no convalida ese valor.</div>
+        <div class="prop-card-meta"><span class="meta-pill dias-alto">217 días</span><span class="meta-pill" style="background:#fdecea;border-color:#f0b0a0;color:#b71c1c">6,2 viz/día</span><a class="meta-pill" href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-semipiso-en-flores-de-143-m-sup2--con-cochera-y-59066704.html" target="_blank" style="text-decoration:none;background:#0d1b2e;color:#fff;border-color:#0d1b2e">Ver aviso ↗</a></div>
+      </div>
     </div>
   </div>
 
@@ -633,34 +631,25 @@ table.tq td{font-size:11px}
   <div class="table-wrap">
     <table>
       <thead><tr><th>Comparable</th><th style="text-align:right">Precio</th><th style="text-align:right">m² cub. / tot.</th><th style="text-align:right">m² pond.</th><th style="text-align:right">USD/m² pond.</th><th style="text-align:right">Días</th><th style="text-align:right">Viz/día</th><th style="text-align:center">Coch.</th><th>Nota</th></tr></thead>
-      <tbody><tr class="hl-row"><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/dueno-vende-piso-de-categoria-con-dos-cocheras-fijas-51217279.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Camacuá 228</a> <span class="badge" style="background:#fff4e0;color:#8a5a00;border:.5px solid #e8c070">La tasada</span></td>
-<td style="text-align:right;font-weight:700">USD 289.000</td><td style="text-align:right;color:#52514e">~125 / 138</td><td style="text-align:right;color:#52514e">128,9</td><td style="text-align:right;color:#52514e">2.242</td>
+      <tbody><tr class="hl-row"><td style="font-weight:600">Camacuá 228 (3 avisos) <span class="badge" style="background:#fff4e0;color:#8a5a00;border:.5px solid #e8c070">La tasada</span></td>
+<td style="text-align:right;font-weight:700">USD 265.000–289.000</td><td style="text-align:right;color:#52514e">~125 / 138</td><td style="text-align:right;color:#52514e">128,9</td><td style="text-align:right;color:#52514e">2.242</td>
 <td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">+1 año</span></td>
-<td style="text-align:right;font-weight:600">8,0</td><td style="text-align:center">2</td><td style="color:#52514e;font-size:11px">Dueño directo · aviso con datos a corregir</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-piso-4-ambientes-baulera-y-2-cocheras-cubiertas-60459650.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Bonifacio 1971</a></td>
+<td style="text-align:right;font-weight:600">8,0</td><td style="text-align:center">2</td><td style="color:#52514e;font-size:11px">3 avisos · datos distintos en cada uno</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-piso-4-ambientes-baulera-y-2-cocheras-cubiertas-60459650.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Bonifacio 1971</a></td>
 <td style="text-align:right;font-weight:700">USD 295.000</td><td style="text-align:right;color:#52514e">145 / 155</td><td style="text-align:right;color:#52514e">148,0</td><td style="text-align:right;color:#52514e">1.993</td>
 <td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">55d</span></td>
 <td style="text-align:right;font-weight:600">23,5</td><td style="text-align:center">2</td><td style="color:#52514e;font-size:11px">2 cocheras · el aviso a vencer</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-piso-de-categoria-4-ambientes-131-60720761.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Yerbal 2000</a></td>
 <td style="text-align:right;font-weight:700">USD 230.000</td><td style="text-align:right;color:#52514e">120 / 131</td><td style="text-align:right;color:#52514e">123,3</td><td style="text-align:right;color:#52514e">1.865</td>
 <td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">24d</span></td>
-<td style="text-align:right;font-weight:600">15,3</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Más nuevo · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-5-ambientes-en-flores-60773155.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">R. Falcón 2300</a></td>
-<td style="text-align:right;font-weight:700">USD 195.000</td><td style="text-align:right;color:#52514e">147 / 171</td><td style="text-align:right;color:#52514e">154,2</td><td style="text-align:right;color:#52514e">1.265</td>
-<td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">19d</span></td>
-<td style="text-align:right;font-weight:600">14,5</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Más grande · recién publicado</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-dueno-vende-4-ambientes-con-cochera-y-baulera-60483115.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Fray Luis Beltrán 60</a></td>
-<td style="text-align:right;font-weight:700">USD 214.990</td><td style="text-align:right;color:#52514e">110 / 123</td><td style="text-align:right;color:#52514e">113,9</td><td style="text-align:right;color:#52514e">1.888</td>
-<td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">51d</span></td>
-<td style="text-align:right;font-weight:600">14,2</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Reciclado · dueño directo</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-4-ambientes-flores-norte-60390475.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Fray Luis Beltrán 58</a></td>
+<td style="text-align:right;font-weight:600">15,3</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Más nuevo · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-4-ambientes-flores-norte-60390475.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Fray Luis Beltrán 58</a></td>
 <td style="text-align:right;font-weight:700">USD 210.000</td><td style="text-align:right;color:#52514e">110 / 123</td><td style="text-align:right;color:#52514e">113,9</td><td style="text-align:right;color:#52514e">1.844</td>
 <td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">63d</span></td>
-<td style="text-align:right;font-weight:600">12,0</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Similar · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-4-ambientes.-granaderos-al-100-52449978.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Granaderos 100</a></td>
-<td style="text-align:right;font-weight:700">USD 185.000</td><td style="text-align:right;color:#52514e">128 / 144</td><td style="text-align:right;color:#52514e">132,8</td><td style="text-align:right;color:#52514e">1.393</td>
-<td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">+1 año</span></td>
-<td style="text-align:right;font-weight:600">11,7</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Mismo tamaño · +1 año</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-deptartamento-4-ambientes-con-dependencias-60099733.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Av. Directorio 2100</a></td>
-<td style="text-align:right;font-weight:700">USD 215.000</td><td style="text-align:right;color:#52514e">95 / 110</td><td style="text-align:right;color:#52514e">99,5</td><td style="text-align:right;color:#52514e">2.161</td>
-<td style="text-align:right"><span class="meta-pill dias-med" style="display:inline">93d</span></td>
-<td style="text-align:right;font-weight:600">11,1</td><td style="text-align:center">0</td><td style="color:#52514e;font-size:11px">Sin cochera · más chico</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-piso-en-venta-5-amb-mas-dependencia-cochera-y-baulera-60155277.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Granaderos 38</a></td>
+<td style="text-align:right;font-weight:600">12,0</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Similar · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-piso-en-venta-5-amb-mas-dependencia-cochera-y-baulera-60155277.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Granaderos 38</a></td>
 <td style="text-align:right;font-weight:700">USD 245.000</td><td style="text-align:right;color:#52514e">171 / 187</td><td style="text-align:right;color:#52514e">175,8</td><td style="text-align:right;color:#52514e">1.394</td>
 <td style="text-align:right"><span class="meta-pill dias-ok" style="display:inline">69d</span></td>
-<td style="text-align:right;font-weight:600">10,5</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Más grande · 1 cochera</td></tr></tbody>
+<td style="text-align:right;font-weight:600">10,5</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Más grande · 1 cochera</td></tr><tr><td style="font-weight:600"><a href="https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-semipiso-en-flores-de-143-m-sup2--con-cochera-y-59066704.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted #898781">Camacuá 144</a></td>
+<td style="text-align:right;font-weight:700">USD 255.000</td><td style="text-align:right;color:#52514e">130 / 143</td><td style="text-align:right;color:#52514e">133,9</td><td style="text-align:right;color:#52514e">1.904</td>
+<td style="text-align:right"><span class="meta-pill dias-alto" style="display:inline">217d</span></td>
+<td style="text-align:right;font-weight:600">6,2</td><td style="text-align:center">1</td><td style="color:#52514e;font-size:11px">Misma calle · 1 cochera · 217 días</td></tr></tbody>
     </table>
   </div>
   <div style="font-size:11px;color:#898781;margin-top:8px;font-style:italic">Viz/día: visualizaciones de los últimos 30 días ÷ días publicados (÷ 30 si lleva más de 30 días). Superficie ponderada: cubierta 100% · balcón 30% · semicubierta 50% · descubierta 20%. Cuando el aviso no desglosa la superficie descubierta, se toma como balcón. La tasada: ~125 m² cubiertos y ~13 m² de balcón, a confirmar.</div>
@@ -671,7 +660,7 @@ table.tq td{font-size:11px}
     <div class="chart-card"><div class="chart-eyebrow">Exposición</div><div class="chart-title">Visualizaciones / día por comparable</div><div class="chart-wrap"><canvas id="cViz"></canvas></div></div>
     <div class="chart-card"><div class="chart-eyebrow">Tiempo en mercado</div><div class="chart-title">Días publicado por comparable</div><div class="chart-wrap"><canvas id="cDias"></canvas></div></div>
   </div>
-  <div class="note-box"><strong>La tasada pide más que todos por metro:</strong> los 4 ambientes con dependencia y una cochera que hay en venta alrededor piden entre USD 1.844 y 1.888/m² cuando son más nuevos o están reciclados, y entre USD 1.265 y 1.394/m² cuando son más grandes o más viejos. Bonifacio 1971, el único con dos cocheras, pide USD 1.993/m². La tasada pide USD 2.242/m², con cocina y baños de época.</div>
+  <div class="note-box"><strong>La tasada pide más que todos por metro:</strong> los 4 ambientes con dependencia y una cochera de la zona piden entre USD 1.844 y 1.865/m² (Fray Luis Beltrán 58 y Yerbal 2000), y Granaderos 38, más grande, USD 1.394/m². Camacuá 144, sobre la misma calle, pide USD 1.904/m² y lleva más de siete meses sin venderse. Bonifacio 1971, el único con dos cocheras, pide USD 1.993/m². La tasada pide entre USD 2.056 y 2.242/m², con cocina y baños de época.</div>
 </section>
 
 <!-- 09: CONCLUSIONES -->
@@ -685,12 +674,13 @@ table.tq td{font-size:11px}
   </div>
   <div style="max-width:680px">
     <div class="concl-line"><span style="color:#c0392b;font-size:15px;flex-shrink:0">◉</span>El competidor a vencer es Bonifacio 1971: mismo producto con dos cocheras, más metros y baulera, a USD 295.000. Con 23,5 visualizaciones por día, se ve casi tres veces más que la tasada.</div>
-    <div class="concl-line"><span style="color:#c0392b;font-size:15px;flex-shrink:0">◉</span>La tasada pide USD 2.242/m², un valor de Caballito. En Flores, la mediana de 4 ambientes es de USD 1.720/m², y las reservas con una cochera se publicaron entre USD 1.549 y 1.763/m².</div>
+    <div class="concl-line"><span style="color:#c0392b;font-size:15px;flex-shrink:0">◉</span>La tasada pide hasta USD 2.242/m², un valor de Caballito. En Flores, la mediana de 4 ambientes es de USD 1.720/m², y las reservas con una cochera se publicaron entre USD 1.549 y 1.763/m².</div>
+    <div class="concl-line"><span style="color:#c0392b;font-size:15px;flex-shrink:0">◉</span>Camacuá 144, sobre la misma calle y con una cochera, pide USD 255.000 y lleva más de siete meses publicado: a ese nivel de precio, el comprador de la zona no avanza.</div>
     <div class="concl-line"><span style="color:#c0392b;font-size:15px;flex-shrink:0">◉</span>Alberdi 2100, a metros, se reservó publicado a USD 230.000 con una cochera y para reciclar. Es la referencia más cercana de lo que convalida el mercado.</div>
     <div class="concl-line"><span style="color:#1a7aff;font-size:15px;flex-shrink:0">◉</span>Hay demanda: a 300 m se reservaron 12 departamentos de 4 y 5 ambientes en 120 días. El comprador existe; hoy elige otras opciones.</div>
     <div class="concl-line"><span style="color:#b8860b;font-size:15px;flex-shrink:0">◉</span>La segunda cochera es un diferencial real, pero no alcanza para justificar un precio de Caballito con cocina y baños de época, y con una obra enfrente que va a cortar la vista.</div>
-    <div class="concl-line"><span style="color:#b8860b;font-size:15px;flex-shrink:0">◉</span>El aviso actual tiene datos que no coinciden con la unidad (superficie, antigüedad, amenities). Eso genera desconfianza en la visita.</div>
-    <div class="concl-line"><span style="color:#1a7aff;font-size:15px;flex-shrink:0">◉</span>Para competir, la tasada tiene que relanzarse con un aviso nuevo y correcto, a un precio claramente por debajo de Bonifacio 1971, con las dos cocheras y la financiación del propietario como diferenciales.</div>
+    <div class="concl-line"><span style="color:#b8860b;font-size:15px;flex-shrink:0">◉</span>Tres avisos simultáneos no suman compradores: muestran la misma propiedad, con dos precios y datos distintos, a la misma gente. Ninguno llega a las visualizaciones necesarias, y en más de un año no hubo venta.</div>
+    <div class="concl-line"><span style="color:#1a7aff;font-size:15px;flex-shrink:0">◉</span>Para competir, la tasada tiene que relanzarse con un único aviso, completo y correcto, a un precio claramente por debajo de Bonifacio 1971, con las dos cocheras y la financiación del propietario como diferenciales.</div>
   </div>
 </section>
 
@@ -705,9 +695,9 @@ table.tq td{font-size:11px}
   </div>
   <div class="precios-grid">
     <div class="precio-block precio-x">
-      <div class="precio-block-label">Publicación actual</div>
-      <div class="precio-block-valor">USD 289.000</div>
-      <div class="precio-block-m2">USD 2.242/m² · más de un año sin vender</div>
+      <div class="precio-block-label">Publicación actual · 3 avisos</div>
+      <div class="precio-block-valor" style="font-size:24px">USD 265.000 – 289.000</div>
+      <div class="precio-block-m2">USD 2.056–2.242/m² · más de un año sin vender</div>
     </div>
     <div class="precio-block precio-b">
       <div class="precio-block-label">★ Publicación sugerida</div>
@@ -720,7 +710,7 @@ table.tq td{font-size:11px}
       <div class="precio-block-m2">USD 1.746/m²</div>
     </div>
   </div>
-  <div class="note-box"><strong>Por qué este número:</strong> las reservas de 4 ambientes con dependencia y una cochera se publicaron entre USD 1.549 y 1.763/m²; sobre los 128,9 m² de la tasada, eso da entre USD 200.000 y 227.000. La segunda cochera suma entre USD 15.000 y 20.000. A USD 239.000, la tasada queda USD 56.000 por debajo de Bonifacio 1971: una diferencia que el comprador ve, con el mismo diferencial de las dos cocheras. Por encima de ese precio, el comprador sigue de largo, como pasó este último año.</div>
+  <div class="note-box"><strong>Por qué este número:</strong> las reservas de 4 ambientes con dependencia y una cochera se publicaron entre USD 1.549 y 1.763/m²; sobre los 128,9 m² de la tasada, eso da entre USD 200.000 y 227.000. La segunda cochera suma entre USD 15.000 y 20.000. A USD 239.000, la tasada queda por debajo de Camacuá 144, que con una cochera no se vende a USD 255.000, y USD 56.000 por debajo de Bonifacio 1971: una diferencia que el comprador ve, con el mismo diferencial de las dos cocheras. Por encima de ese precio, el comprador sigue de largo, como pasó este último año.</div>
 </section>
 
 <!-- LINKS AL PIE -->
@@ -754,14 +744,14 @@ new Chart(document.getElementById('cEscr'),{type:'bar',data:{labels:escrLabels,d
   {type:'line',data:hipVals,borderColor:'#e05a3a',backgroundColor:'#e05a3a22',borderWidth:2,pointRadius:3,pointBackgroundColor:'#e05a3a',tension:.3,label:'Con hipoteca',yAxisID:'y'}
 ]},options:{...base,plugins:{...base.plugins,legend:{display:true,labels:{color:tc,font:{size:10,family:'Inter'},boxWidth:12}}},scales:{x:{ticks:{color:tc,font:{size:8}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9},callback:v=>v.toLocaleString('es-AR')},grid:{color:gc}}}}});
 
-const cLabels=['Bonifacio 1971', 'Yerbal 2000', 'R. Falcón 2300', 'F. L. Beltrán 60', 'F. L. Beltrán 58', 'Granaderos 100', 'Directorio 2100', 'Granaderos 38', 'La tasada'];
-const cColors=['#1a7a4a88', '#b8860b88', '#b8860b88', '#b8860b88', '#b8860b88', '#b8860b88', '#b8860b88', '#b8860b88', '#c0392b88'];
-const cBorder=['#1a7a4a', '#b8860b', '#b8860b', '#b8860b', '#b8860b', '#b8860b', '#b8860b', '#b8860b', '#c0392b'];
+const cLabels=['Bonifacio 1971', 'Yerbal 2000', 'F. L. Beltrán 58', 'Granaderos 38', 'Camacuá 144', 'La tasada'];
+const cColors=['#1a7a4a88', '#b8860b88', '#b8860b88', '#b8860b88', '#b8860b88', '#c0392b88'];
+const cBorder=['#1a7a4a', '#b8860b', '#b8860b', '#b8860b', '#b8860b', '#c0392b'];
 const mk=(id,data,fmt,extra={})=>new Chart(document.getElementById(id),{type:'bar',data:{labels:cLabels,datasets:[{data,borderRadius:4,borderSkipped:false,backgroundColor:cColors,borderColor:cBorder,borderWidth:1.5}]},options:{...base,scales:{x:{ticks:{color:tc,font:{size:8},maxRotation:60,minRotation:45},grid:{color:gc}},y:{...extra,ticks:{color:tc,font:{size:9},callback:fmt},grid:{color:gc}}}}});
-mk('cPrecios',[295000, 230000, 195000, 214990, 210000, 185000, 215000, 245000, 289000],v=>'USD '+v.toLocaleString('es-AR'),{min:150000});
-mk('cUsd',[1993, 1865, 1265, 1888, 1844, 1393, 2161, 1394, 2242],v=>'USD '+v.toLocaleString('es-AR'),{min:1000});
-mk('cViz',[23.5, 15.3, 14.5, 14.2, 12.0, 11.7, 11.1, 10.5, 8.0],v=>v+' viz');
-mk('cDias',[55, 24, 19, 51, 63, 400, 93, 69, 400],v=>v+' d');
+mk('cPrecios',[295000, 230000, 210000, 245000, 255000, 289000],v=>'USD '+v.toLocaleString('es-AR'),{min:150000});
+mk('cUsd',[1993, 1865, 1844, 1394, 1904, 2242],v=>'USD '+v.toLocaleString('es-AR'),{min:1000});
+mk('cViz',[23.5, 15.3, 12.0, 10.5, 6.2, 8.0],v=>v+' viz');
+mk('cDias',[55, 24, 63, 69, 217, 400],v=>v+' d');
 </script>
 </body>
 </html>
