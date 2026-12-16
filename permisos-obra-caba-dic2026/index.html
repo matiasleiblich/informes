@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permisos de obra en CABA — Qué se está por construir · Diciembre 2026</title>
+<meta name="description" content="Informe de permisos de obra en la Ciudad de Buenos Aires: superficie aprobada, barrios, destino, costos de construcción y qué significa para comprar o vender. Datos a octubre 2026.">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MC47CJF0VL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MC47CJF0VL');
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#0b0b0b;font-size:13px;line-height:1.6}
+
+/* PORTADA */
+.portada{background:#0d1b2e;color:#fff;padding:0;position:relative;overflow:hidden}
+.portada-hero{position:relative;height:220px;background:
+  linear-gradient(to bottom,#0d1b2e 0%,transparent 30%,#0d1b2e 100%),
+  repeating-linear-gradient(0deg,#1a7aff14 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,#1a7aff14 0 1px,transparent 1px 28px),
+  linear-gradient(135deg,#0d1b2e,#14304f)}
+.portada-skyline{position:absolute;left:0;bottom:0;width:100%;height:150px;opacity:.55}
+.tabla-wrap{overflow-x:auto}
+.portada-content{padding:0 56px;position:relative;z-index:2;margin-top:-70px}
+.portada-logo-row{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.portada-eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#6b9fff;margin-bottom:14px;font-weight:500}
+.portada-titulo{font-size:38px;font-weight:300;color:#f0f1f3;line-height:1.1;margin-bottom:8px}
+.portada-titulo strong{font-weight:700;color:#fff}
+.portada-subtitulo{font-size:14px;color:#9ca3af;margin-bottom:36px;max-width:600px;line-height:1.5}
+.portada-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #2a3a50;border-radius:10px;overflow:hidden}
+.portada-meta-item{padding:18px 20px;border-right:1px solid #2a3a50}
+.portada-meta-item:last-child{border-right:none}
+.portada-meta-label{font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.portada-meta-val{font-size:22px;font-weight:700;color:#fff}
+.portada-meta-sub{font-size:10px;color:#6b7280;margin-top:2px}
+.portada-footer{padding:28px 56px;margin-top:36px;border-top:1px solid #2a3a50;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:relative;z-index:2}
+.portada-autor{display:flex;align-items:center;gap:14px}
+.portada-autor-info strong{color:#f0f1f3;font-size:14px;display:block}
+.portada-autor-info span{color:#9ca3af;font-size:11px}
+.portada-tags{display:flex;gap:8px;flex-wrap:wrap}
+.portada-tag{font-size:10px;color:#6b9fff;background:#1a7aff11;padding:4px 12px;border-radius:20px;border:1px solid #1a7aff33}
+
+/* RESUMEN */
+.resumen{background:#0f2440;color:#cfd6e0;padding:26px 56px;border-left:4px solid #c9a84c}
+.resumen-titulo{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a84c;font-weight:600;margin-bottom:10px}
+.resumen ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.resumen li{font-size:12px;line-height:1.55;padding-left:16px;position:relative}
+.resumen li:before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#1a7aff}
+.resumen li strong{color:#fff}
+
+/* SECCIONES */
+.seccion{padding:40px 56px;border-bottom:1px solid #e1e0d9}
+.seccion-blanca{background:#fff}
+.sec-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.sec-num{font-size:11px;font-weight:600;letter-spacing:2px;color:#1a7aff;background:#1a7aff11;padding:4px 10px;border-radius:20px;white-space:nowrap;margin-top:3px;border:1px solid #1a7aff22}
+.sec-titulo{font-size:22px;font-weight:300;color:#0b0b0b;line-height:1.2}
+.sec-titulo strong{font-weight:700}
+.sec-desc{font-size:12px;color:#52514e;margin-top:5px;line-height:1.6;max-width:760px}
+.sec-tag{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:10px;margin-bottom:6px}
+.t-comp{background:#e6f1fb;color:#1F4E79}
+.t-vend{background:#fbf3df;color:#7d5a00}
+
+/* KPIs */
+.kpi-grid{display:grid;gap:8px;margin-bottom:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.kpi{background:#fff;border:0.5px solid #e1e0d9;border-radius:8px;padding:14px 18px}
+.seccion-blanca .kpi{background:#fbfbf9}
+.kpi-label{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#898781;margin-bottom:4px}
+.kpi-val{font-size:24px;font-weight:700;color:#0b0b0b;line-height:1}
+.kpi-val.verde{color:#1a7a4a}
+.kpi-val.rojo{color:#c0392b}
+.kpi-val.azul{color:#1F4E79}
+.kpi-val.oro{color:#a8862f}
+.kpi-note{font-size:10px;color:#9a988f;margin-top:4px}
+
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.chart-card{background:#fff;border:0.5px solid #e1e0d9;border-radius:8px;padding:16px 18px}
+.chart-card.full{grid-column:1/-1}
+.chart-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#898781;margin-bottom:10px}
+.chart-src{font-size:9.5px;color:#b4b2a9;margin-top:8px;font-style:italic}
+.chart-wrap{position:relative;height:200px}
+.chart-wrap.tall{height:250px}
+.chart-wrap.xtall{height:300px}
+
+/* ALERTAS */
+.alert{border-radius:8px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start}
+.a-rojo{background:#fdf0f0;border:0.5px solid #e8b4b4}
+.a-verde{background:#edf7f1;border:0.5px solid #9fd4b6}
+.a-azul{background:#e6f1fb;border:0.5px solid #b5d4f4}
+.a-amarillo{background:#fff8e1;border:0.5px solid #f0c040}
+.a-gris{background:#f5f4f0;border:0.5px solid #d3d1c7}
+.alert-ico{font-size:17px;flex-shrink:0;margin-top:1px}
+.alert-titulo{font-size:12px;font-weight:600;margin-bottom:3px}
+.a-rojo .alert-titulo{color:#c0392b}
+.a-verde .alert-titulo{color:#1a7a4a}
+.a-azul .alert-titulo{color:#1F4E79}
+.a-amarillo .alert-titulo{color:#7d5a00}
+.a-gris .alert-titulo{color:#52514e}
+.alert-body{font-size:12px;color:#52514e;line-height:1.65}
+
+/* BARRAS */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-lbl{font-size:11px;color:#52514e;width:130px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;height:28px;background:#f5f4f0;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:10px}
+.bar-fill span{font-size:11px;font-weight:600;color:#fff;white-space:nowrap}
+.bar-pct{font-size:11px;color:#898781;width:44px;flex-shrink:0}
+
+/* TABLA */
+.tabla{width:100%;border-collapse:collapse;font-size:11px;margin-top:12px}
+.tabla th{background:#f5f4f0;color:#52514e;font-weight:500;padding:7px 10px;border-bottom:0.5px solid #e1e0d9;text-align:left}
+.tabla td{padding:7px 10px;border-bottom:0.5px solid #f0efea;vertical-align:middle}
+.tabla td.num,.tabla th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tabla tr:last-child td{border-bottom:none}
+.up{color:#1a7a4a;font-weight:600}
+.down{color:#c0392b;font-weight:600}
+
+/* LÍNEA DE TIEMPO */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:8px 0 22px;position:relative}
+.tl-step{padding:0 14px 0 0;position:relative}
+.tl-bar{height:6px;border-radius:3px;margin-bottom:12px}
+.tl-dot{position:absolute;top:-5px;left:0;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #d3d1c7}
+.tl-when{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#898781;font-weight:600}
+.tl-what{font-size:13px;font-weight:700;color:#0b0b0b;margin:2px 0 4px}
+.tl-desc{font-size:11px;color:#52514e;line-height:1.55}
+
+/* CHECKLIST */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{background:#fff;border:0.5px solid #e1e0d9;border-radius:8px;padding:14px 16px;display:flex;gap:12px}
+.seccion-blanca .check{background:#fbfbf9}
+.check-n{width:26px;height:26px;border-radius:50%;background:#1a7aff14;color:#1a7aff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #1a7aff33}
+.t-vend-n{background:#c9a84c1f;color:#a8862f;border-color:#c9a84c55}
+.check-t{font-size:12px;font-weight:600;margin-bottom:3px}
+.check-d{font-size:11px;color:#52514e;line-height:1.6}
+
+/* CONCLUSIONES */
+.conc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.conc-item{background:#fbfbf9;border:0.5px solid #e1e0d9;border-radius:8px;padding:14px 16px}
+.conc-num{font-size:26px;font-weight:700;line-height:1;margin-bottom:4px}
+.conc-lbl{font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#898781;margin-bottom:6px}
+.conc-desc{font-size:11px;color:#52514e;line-height:1.5}
+
+/* FUENTES */
+.fuentes{font-size:11px;color:#52514e;line-height:1.7}
+.fuentes li{margin-left:18px;margin-bottom:4px}
+.fuentes a{color:#1F4E79}
+
+.sep{height:0.5px;background:#e1e0d9;margin:20px 0}
+
+/* CONTACTO */
+.contacto-page{background:#0d1b2e;color:#fff;padding:56px}
+.contacto-hero{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid #2a3a50}
+.contacto-nombre{font-size:28px;font-weight:700;color:#fff;margin-bottom:4px}
+.contacto-titulo{font-size:13px;color:#6b9fff;margin-bottom:12px;letter-spacing:.5px}
+.contacto-bio{font-size:12px;color:#9ca3af;line-height:1.7;max-width:560px}
+.contacto-redes{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.red-btn{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;padding:7px 14px;border-radius:20px;border:1px solid #2a3a50;color:#9ca3af;text-decoration:none;transition:border-color .15s}
+.red-btn:hover{border-color:#4a7aaa}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.contacto-card{background:#0f2440;border:1px solid #2a3a50;border-radius:10px;padding:20px 22px}
+.contacto-card-ico{font-size:20px;margin-bottom:10px}
+.contacto-card-titulo{font-size:13px;font-weight:600;color:#f0f1f3;margin-bottom:6px}
+.contacto-card-desc{font-size:11px;color:#6b7280;line-height:1.6;margin-bottom:12px}
+.contacto-links{display:flex;flex-direction:column;gap:6px}
+.contacto-link{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;color:#6b9fff;text-decoration:none;padding:6px 12px;background:#1a7aff11;border:1px solid #1a7aff22;border-radius:6px}
+.contacto-link:hover{background:#1a7aff22}
+.contacto-link-arrow{font-size:10px;margin-left:auto}
+.contacto-contacto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:32px}
+.contacto-dato{background:#0f2440;border:1px solid #2a3a50;border-radius:8px;padding:14px 16px}
+.contacto-dato-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#4b5a6e;margin-bottom:5px}
+.contacto-dato-val{font-size:12px;font-weight:500;color:#6b9fff}
+
+/* FOOTER */
+.doc-footer{background:#0a1626;color:#9ca3af;padding:24px 56px;font-size:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.doc-footer strong{color:#f0f1f3}
+.doc-footer a.tel{color:#c9a84c;text-decoration:none;font-weight:600}
+
+/* RESPONSIVE */
+@media (max-width:760px){
+  .portada-content,.portada-footer,.seccion,.resumen,.doc-footer{padding-left:20px;padding-right:20px}
+  .contacto-page{padding:32px 20px}
+  .portada-titulo{font-size:28px}
+  .portada-meta,.g4{grid-template-columns:repeat(2,1fr)}
+  .portada-meta-item:nth-child(2){border-right:none}
+  .portada-meta-item:nth-child(-n+2){border-bottom:1px solid #2a3a50}
+  .g3,.charts-grid,.conc-grid,.check-grid,.contacto-grid,.contacto-contacto,.resumen ul{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:20px}
+  .contacto-hero{grid-template-columns:1fr}
+  .fig-cartel{grid-template-columns:1fr !important}
+  .bar-lbl{width:96px;font-size:10px}
+  .sec-header{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="portada-hero">
+    <svg class="portada-skyline" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#1a7aff" stroke-width="1.2" opacity=".75">
+        <path d="M0 150 V110 H40 V80 H70 V110 H95 V60 H130 V150"/>
+        <path d="M150 150 V40 H190 V150 M170 40 V20"/>
+        <path d="M210 150 V95 H260 V70 H290 V150"/>
+        <path d="M320 150 V30 H370 V150 M330 50 H360 M330 70 H360 M330 90 H360 M330 110 H360"/>
+        <path d="M395 150 V85 H440 V150"/>
+        <path d="M470 150 V55 H520 V150"/>
+        <path d="M545 150 V100 H600 V75 H640 V150"/>
+        <path d="M670 150 V25 H715 V150 M690 25 V8"/>
+        <path d="M740 150 V90 H790 V150"/>
+        <path d="M815 150 V60 H860 V150"/>
+        <path d="M885 150 V105 H930 V80 H965 V150"/>
+        <path d="M990 150 V45 H1040 V150"/>
+        <path d="M1065 150 V95 H1110 V70 H1150 V150 H1200"/>
+      </g>
+      <!-- grúa -->
+      <g stroke="#c9a84c" stroke-width="1.4" fill="none" opacity=".9">
+        <path d="M600 150 V12 M560 18 H700 M600 12 L560 18 M600 12 L700 18 M686 18 V44"/>
+        <rect x="680" y="44" width="12" height="8"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="portada-content">
+    <div class="portada-logo-row">
+      <img src="../IMG/logoml.png" alt="Matías Leiblich" style="height:48px;object-fit:contain">
+    </div>
+
+    <div class="portada-eyebrow">Análisis de mercado · Construcción · Datos a octubre 2026</div>
+    <div class="portada-titulo">Se vuelve a construir en CABA<br><strong>Qué dicen los permisos de obra</strong></div>
+    <div class="portada-subtitulo">Cuánto se aprobó, qué se va a construir, en qué barrios y a qué costo. Y qué significa todo esto si estás pensando en comprar o vender en los próximos años.</div>
+
+    <div class="portada-meta">
+      <div class="portada-meta-item">
+        <div class="portada-meta-label">Superficie aprobada</div>
+        <div class="portada-meta-val">2,08 M m²</div>
+        <div class="portada-meta-sub">enero–octubre 2026</div>
+      </div>
+      <div class="portada-meta-item">
+        <div class="portada-meta-label">Obra nueva vs. 2025</div>
+        <div class="portada-meta-val">+9,9%</div>
+        <div class="portada-meta-sub">ene–oct · comparación homogénea</div>
+      </div>
+      <div class="portada-meta-item">
+        <div class="portada-meta-label">Destino vivienda</div>
+        <div class="portada-meta-val">88,5%</div>
+        <div class="portada-meta-sub">edificios de departamentos</div>
+      </div>
+      <div class="portada-meta-item">
+        <div class="portada-meta-label">Costo de construir</div>
+        <div class="portada-meta-val">USD 1.100</div>
+        <div class="portada-meta-sub">por m² · máximo desde 2015</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portada-footer">
+    <div class="portada-autor">
+      <img src="https://raw.githubusercontent.com/matiasleiblich/informes/main/IMG/Fotoportada.jpg" alt="Matías Leiblich" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid #1a7aff55;flex-shrink:0">
+      <div class="portada-autor-info">
+        <strong>Matías Leiblich</strong>
+        <span>Ingeniero Civil · Real Estate</span>
+      </div>
+    </div>
+    <div class="portada-tags">
+      <span class="portada-tag">#PermisosDeObra</span>
+      <span class="portada-tag">#CABA</span>
+      <span class="portada-tag">#MercadoInmobiliario</span>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMEN -->
+<div class="resumen">
+  <div class="resumen-titulo">En 30 segundos</div>
+  <ul>
+    <li><strong>El primer semestre fue muy fuerte:</strong> la superficie de obra nueva aprobada creció 16% contra 2025 y 44% contra 2024.</li>
+    <li><strong>La segunda mitad se moderó:</strong> el tercer trimestre siguió arriba (+8,5%), pero septiembre y octubre quedaron por debajo de 2025.</li>
+    <li><strong>Casi todo es vivienda:</strong> 9 de cada 10 m² nuevos son edificios de departamentos, cada vez en proyectos algo más chicos.</li>
+    <li><strong>Se construye donde el m² se vende caro:</strong> Palermo sola concentra el 17% de la obra nueva; el sur de la Ciudad, menos del 4%.</li>
+    <li><strong>Construir está caro en dólares:</strong> el costo directo ya es el 35% del precio de venta en pozo, cerca de los máximos históricos.</li>
+    <li><strong>Lo aprobado hoy llega al mercado en 2–3 años:</strong> más oferta nueva a partir de 2028, con menos entregas en el corto plazo.</li>
+  </ul>
+</div>
+
+<!-- 01: LA FOTO GRANDE -->
+<div class="seccion seccion-blanca">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <div>
+      <div class="sec-titulo">La foto grande: <strong>cuánto se aprobó</strong></div>
+      <div class="sec-desc">Un permiso de obra es la autorización del Gobierno de la Ciudad para construir. Es el primer eslabón de la cadena: todo edificio que se vaya a estrenar en 2028 o 2029 tiene que pasar antes por acá. Por eso es uno de los mejores indicadores adelantados de la oferta futura.</div>
+    </div>
+  </div>
+
+  <figure style="margin:0 0 22px;background:#fbfbf9;border:0.5px solid #e1e0d9;border-radius:8px;padding:14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center" class="fig-cartel">
+    <img src="IMG/cartel-permiso-obra.jpg" alt="Cartel de obra con permiso otorgado y código QR (imagen ilustrativa)" style="width:100%;border-radius:6px;display:block">
+    <figcaption style="font-size:12px;color:#52514e;line-height:1.65">
+      <div class="chart-label" style="margin-bottom:6px">El cartel que ves en cada obra</div>
+      Cada obra con permiso en la Ciudad tiene que exhibir un cartel con el tipo de obra, el destino, la dirección y el número de expediente. El código QR del cartel real lleva a la ficha oficial del permiso, con los datos de la obra y los profesionales que intervienen. Es la forma más rápida de comprobar que un proyecto en pozo está aprobado.
+      <div class="chart-src">Imagen ilustrativa: la dirección y el expediente son ficticios y el QR lleva a este informe.</div>
+    </figcaption>
+  </figure>
+
+  <div class="kpi-grid g4">
+    <div class="kpi"><div class="kpi-label">1° semestre 2026</div><div class="kpi-val verde">+16,0%</div><div class="kpi-note">obra nueva vs. 1° sem. 2025 · 1,16 M m²</div></div>
+    <div class="kpi"><div class="kpi-label">3° trimestre 2026</div><div class="kpi-val verde">+8,5%</div><div class="kpi-note">obra nueva vs. jul–sep 2025 · 502 mil m²</div></div>
+    <div class="kpi"><div class="kpi-label">Septiembre + octubre</div><div class="kpi-val rojo">−25,4%</div><div class="kpi-note">obra nueva vs. sep–oct 2025 · 246 mil m²</div></div>
+    <div class="kpi"><div class="kpi-label">Acumulado ene–oct</div><div class="kpi-val azul">+9,9%</div><div class="kpi-note">obra nueva · 1,80 M m² (+27,6% vs. 2024)</div></div>
+  </div>
+
+  <div class="chart-card full" style="margin-bottom:12px">
+    <div class="chart-label">Superficie de obra nueva aprobada por mes (m²) · enero 2024 – octubre 2026</div>
+    <div class="chart-wrap tall"><canvas id="ch-mensual"></canvas></div>
+    <div class="chart-src">Fuente: CAC (Gerencia Técnica) sobre datos mensuales del GCBA. Solo obra nueva, para comparar períodos homogéneos.</div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Obra nueva aprobada · últimos 12 meses móviles (millones de m²)</div>
+      <div class="chart-wrap"><canvas id="ch-movil"></canvas></div>
+      <div class="chart-src">La línea punteada es el promedio anual 2006–2025 de superficie total permisada (2,01 M m², Tejido Urbano).</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-label">Obra nueva por período · 2024 vs. 2025 vs. 2026 (miles de m²)</div>
+      <div class="chart-wrap"><canvas id="ch-periodos"></canvas></div>
+      <div class="chart-src">Fuente: CAC sobre datos del GCBA.</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid g3">
+    <div class="kpi"><div class="kpi-label">Permisos de obra · jul–sep 2026</div><div class="kpi-val">199</div><div class="kpi-note">vs. 161 en jul–sep 2025 (+24%)</div></div>
+    <div class="kpi"><div class="kpi-label">Planos de PH nuevos · jul–sep 2026</div><div class="kpi-val">348</div><div class="kpi-note">vs. 189 en jul–sep 2025 (casi el doble)</div></div>
+    <div class="kpi"><div class="kpi-label">Ampliaciones · ene–oct 2026</div><div class="kpi-val">283 mil m²</div><div class="kpi-note">se registran de forma completa desde ago-2025</div></div>
+  </div>
+
+  <div class="alert a-azul">
+    <span class="alert-ico">📐</span>
+    <div>
+      <div class="alert-titulo">Lectura técnica: el año es bueno, pero el ritmo del primer semestre no se sostuvo</div>
+      <div class="alert-body">Mirando los últimos 12 meses, la obra nueva aprobada suma <strong>2,28 millones de m²</strong>: por sí sola ya supera el promedio anual de superficie total de los últimos 20 años. Ese es el dato de fondo y es positivo. Pero conviene no extrapolar el primer semestre: enero fue un mes excepcional (310 mil m², el mes más alto desde 2024) y septiembre–octubre quedaron un 25% por debajo de 2025. En cantidad de trámites el tercer trimestre sí creció fuerte (+24%), lo que es consistente con proyectos <strong>más numerosos pero más chicos</strong> (ver sección 02).</div>
+    </div>
+  </div>
+  <div class="alert a-amarillo">
+    <span class="alert-ico">⚠️</span>
+    <div>
+      <div class="alert-titulo">Ojo al comparar titulares: por qué medimos solo obra nueva</div>
+      <div class="alert-body">Desde agosto de 2025 el registro porteño incorpora de forma completa las <strong>ampliaciones</strong>. Antes figuraban prácticamente en cero. Por eso, cuando se compara la superficie <em>total</em> de 2026 contra años anteriores, una parte del crecimiento es estadística, no real: en enero–septiembre, las ampliaciones explican cerca de la mitad del aumento total (+25%). La comparación honesta es obra nueva contra obra nueva, y es la que usamos en este informe.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02: QUÉ SE CONSTRUYE -->
+<div class="seccion">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <div>
+      <div class="sec-titulo">Qué se va a <strong>construir</strong></div>
+      <div class="sec-desc">Destino de la superficie de obra nueva aprobada en el primer semestre de 2026 (último corte con detalle por destino). La gran mayoría son edificios de departamentos.</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid g4">
+    <div class="kpi"><div class="kpi-label">Permisos de obra nueva</div><div class="kpi-val">551</div><div class="kpi-note">vs. 435 en 1° sem. 2025 (+27%)</div></div>
+    <div class="kpi"><div class="kpi-label">Tamaño medio por obra</div><div class="kpi-val">2.107 m²</div><div class="kpi-note">vs. 2.303 m² en 2025 (−8,5%)</div></div>
+    <div class="kpi"><div class="kpi-label">Edificios de departamentos</div><div class="kpi-val azul">1,03 M m²</div><div class="kpi-note">422 permisos · 88,5% del total</div></div>
+    <div class="kpi"><div class="kpi-label">Usos no residenciales</div><div class="kpi-val verde">×2,9</div><div class="kpi-note">de 41.780 a 119.613 m²</div></div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Superficie de obra nueva por destino · 1° semestre 2026</div>
+      <div class="chart-wrap"><canvas id="ch-destino"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-label">Usos no residenciales · 1° semestre 2026 (m²)</div>
+      <div class="chart-wrap"><canvas id="ch-nores"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tabla-wrap"><table class="tabla">
+    <thead><tr><th>Destino (obra nueva)</th><th class="num">1° sem. 2025</th><th class="num">1° sem. 2026</th><th class="num">Variación m²</th><th class="num">Permisos 2025 → 2026</th></tr></thead>
+    <tbody>
+      <tr><td>Multivivienda (edificios de departamentos)</td><td class="num">951.375 m²</td><td class="num">1.027.543 m²</td><td class="num up">+8,0%</td><td class="num">371 → 422</td></tr>
+      <tr><td>Univivienda (casas)</td><td class="num">8.664 m²</td><td class="num">14.083 m²</td><td class="num up">+62,5%</td><td class="num">31 → 50</td></tr>
+      <tr><td>Otros destinos (oficinas, depósitos, comercio, etc.)</td><td class="num">41.780 m²</td><td class="num">119.613 m²</td><td class="num up">+186%</td><td class="num">33 → 79</td></tr>
+      <tr><td><strong>Total obra nueva</strong></td><td class="num"><strong>1.001.819 m²</strong></td><td class="num"><strong>1.161.239 m²</strong></td><td class="num up">+15,9%</td><td class="num"><strong>435 → 551</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="chart-src">Fuente: Fundación Tejido Urbano, en base a DGEyC – GCBA.</div>
+
+  <div class="sep"></div>
+  <div class="alert a-azul">
+    <span class="alert-ico">💡</span>
+    <div>
+      <div class="alert-titulo">Más proyectos, más chicos: el desarrollo vuelve a ser negocio para jugadores medianos</div>
+      <div class="alert-body">La cantidad de permisos de obra nueva creció más que los metros (+27% vs. +16%) y el tamaño medio bajó de 2.303 a 2.107 m². Traducido: hay más edificios de escala barrial —típicamente lotes de 8,66 m de frente— y menos megaproyectos. Esto importa para el vendedor de una casa o un PH: <strong>el comprador natural de un lote con buena constructibilidad es justamente ese desarrollador mediano</strong>. Además, los usos no residenciales casi se triplicaron (oficinas y finanzas 33%, depósitos 19%, comercio 14%), una señal de reactivación más amplia de la inversión.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03: DÓNDE -->
+<div class="seccion seccion-blanca">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <div>
+      <div class="sec-titulo">Dónde se <strong>construye</strong></div>
+      <div class="sec-desc">La obra nueva se concentra en el corredor norte y en algunos barrios del oeste. Palermo se despega del resto; Caballito y Villa Crespo crecen fuerte; el sur sigue casi sin desarrollo privado.</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Participación en la obra nueva por barrio · 1° semestre 2026</div>
+      <div style="margin-top:6px">
+        <div class="bar-row"><div class="bar-lbl">Palermo</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#1a7aff"><span>17%</span></div></div><div class="bar-pct">hist. 12%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Caballito</div><div class="bar-track"><div class="bar-fill" style="width:54.7%;background:#4e79a7"><span>9,3%</span></div></div><div class="bar-pct"></div></div>
+        <div class="bar-row"><div class="bar-lbl">Villa Devoto</div><div class="bar-track"><div class="bar-fill" style="width:32.4%;background:#4e79a7"><span>5,5%</span></div></div><div class="bar-pct"></div></div>
+        <div class="bar-row"><div class="bar-lbl">Villa Crespo</div><div class="bar-track"><div class="bar-fill" style="width:32.4%;background:#4e79a7"><span>5,5%</span></div></div><div class="bar-pct"></div></div>
+        <div class="bar-row"><div class="bar-lbl">Flores</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:#4e79a7"><span>3,4%</span></div></div><div class="bar-pct"></div></div>
+        <div class="bar-row"><div class="bar-lbl">7 barrios del sur</div><div class="bar-track"><div class="bar-fill" style="width:21.2%;background:#c0392b"><span>3,6%</span></div></div><div class="bar-pct"></div></div>
+      </div>
+      <div class="chart-src">Belgrano + Núñez + Palermo + Villa Urquiza suman el 35,7% de la obra nueva. Fuente: Tejido Urbano.</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-label">Participación de cada comuna en la obra nueva · 1° sem. 2025 vs. 2026</div>
+      <div class="chart-wrap"><canvas id="ch-comunas"></canvas></div>
+      <div class="chart-src">C14: Palermo · C13: Belgrano, Núñez, Colegiales · C6: Caballito. Fuente: Tejido Urbano.</div>
+    </div>
+  </div>
+
+  <div class="chart-label" style="margin-bottom:4px">Ranking de barrios · superficie total aprobada enero–septiembre 2026</div>
+  <div class="tabla-wrap"><table class="tabla">
+    <thead><tr><th>Barrio</th><th class="num">Superficie ene–sep 2026</th><th class="num">Var. interanual</th><th>Permisos jul–sep 2026</th><th>Lectura</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Palermo</strong></td><td class="num">310.600 m²</td><td class="num up">+85,3%</td><td>24 (1°)</td><td style="font-size:11px;color:#52514e">Líder indiscutido. Casi duplicó lo aprobado en 2025.</td></tr>
+      <tr><td><strong>Belgrano</strong></td><td class="num">186.186 m²</td><td class="num">—</td><td>16</td><td style="font-size:11px;color:#52514e">Sigue en el podio, pero su comuna perdió peso relativo.</td></tr>
+      <tr><td><strong>Caballito</strong></td><td class="num">128.781 m²</td><td class="num">—</td><td>—</td><td style="font-size:11px;color:#52514e">El gran ganador del oeste: su comuna pasó de 5% a 9%.</td></tr>
+      <tr><td><strong>Núñez</strong></td><td class="num">115.847 m²</td><td class="num">—</td><td>16</td><td style="font-size:11px;color:#52514e">Fuerte en cantidad de trámites del 3° trimestre.</td></tr>
+      <tr><td><strong>Villa Crespo</strong></td><td class="num">—</td><td class="num up">+188%</td><td>—</td><td style="font-size:11px;color:#52514e">La mayor suba porcentual entre los barrios relevantes.</td></tr>
+      <tr><td><strong>Villa Urquiza</strong></td><td class="num">—</td><td class="num">—</td><td>13</td><td style="font-size:11px;color:#52514e">Sostiene un flujo constante de proyectos medianos.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="chart-src">Superficie: INDEC vía Informe Construcción (nov-2026). Permisos jul–sep: Buenos Aires Data, dataset "Obras registradas" (trámites al 21/10/2026). "—": dato no publicado en la fuente.</div>
+
+  <div class="sep"></div>
+  <div class="alert a-gris">
+    <span class="alert-ico">🗺️</span>
+    <div>
+      <div class="alert-titulo">Por qué se construye donde se construye</div>
+      <div class="alert-body">La explicación es económica, no de gustos: con un costo de obra cercano a USD 1.100/m² (más terreno, impuestos, honorarios y ganancia), un desarrollo solo cierra donde el m² terminado se vende bien por encima de esa cifra. Eso hoy pasa en el norte y en partes del oeste. El Código Urbanístico vigente incluye incentivos para el sur —la "capacidad constructiva adicional", cuya reglamentación siguió avanzando en noviembre de 2026—, pero por ahora los números no lo reflejan: <strong>el sur pasó de ~1% a 3,6% de la obra nueva</strong>, una mejora desde una base muy baja.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 04: DEL PERMISO A LA LLAVE -->
+<div class="seccion">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <div>
+      <div class="sec-titulo">Del permiso a la <strong>llave</strong>: cuándo llega esta oferta</div>
+      <div class="sec-desc">Un permiso aprobado no es un departamento disponible. Entre una cosa y la otra hay años de obra. Entender esos tiempos es la clave para leer bien el mercado.</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-step">
+      <div class="tl-bar" style="background:#1a7aff"></div><span class="tl-dot" style="background:#1a7aff"></span>
+      <div class="tl-when">2026</div>
+      <div class="tl-what">Permiso aprobado</div>
+      <div class="tl-desc">Lo que mide este informe. El proyecto está en carpeta y empieza la preventa en pozo.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-bar" style="background:#4e79a7"></div><span class="tl-dot" style="background:#4e79a7"></span>
+      <div class="tl-when">2026–2027</div>
+      <div class="tl-what">Demolición y estructura</div>
+      <div class="tl-desc">Excavación, submuración, fundaciones y hormigón. Es la etapa más sensible a costos y plazos.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-bar" style="background:#76b7b2"></div><span class="tl-dot" style="background:#76b7b2"></span>
+      <div class="tl-when">2027–2028</div>
+      <div class="tl-what">Terminaciones</div>
+      <div class="tl-desc">Instalaciones, carpinterías, revestimientos. Sube el precio de lista a medida que avanza.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-bar" style="background:#c9a84c"></div><span class="tl-dot" style="background:#c9a84c"></span>
+      <div class="tl-when">2028–2029</div>
+      <div class="tl-what">Final de obra y entrega</div>
+      <div class="tl-desc">Las unidades se suman a la oferta "a estrenar" y compiten con el usado.</div>
+    </div>
+  </div>
+  <div class="chart-src" style="margin:-10px 0 18px">Plazos típicos para edificios de escala media en CABA (24 a 36 meses de obra). Cada proyecto tiene su propio cronograma.</div>
+
+  <div class="kpi-grid g3">
+    <div class="kpi"><div class="kpi-label">Inspecciones finales · 1° trim. 2026</div><div class="kpi-val rojo">−40%</div><div class="kpi-note">interanual · menos edificios terminándose</div></div>
+    <div class="kpi"><div class="kpi-label">Obras en ejecución</div><div class="kpi-val rojo">≈ ½</div><div class="kpi-note">de las que había hace tres años (estimación del sector)</div></div>
+    <div class="kpi"><div class="kpi-label">Permisos 2026 (obra nueva)</div><div class="kpi-val verde">+9,9%</div><div class="kpi-note">más oferta en carpeta para 2028–2029</div></div>
+  </div>
+
+  <div class="alert a-azul">
+    <span class="alert-ico">⏳</span>
+    <div>
+      <div class="alert-titulo">Dos velocidades: poca oferta nueva en el corto plazo, más a partir de 2028</div>
+      <div class="alert-body">Según Alianza Urbana (entidad que agrupa desarrolladoras y constructoras), las inspecciones obligatorias para entregar edificios nuevos cayeron 40% interanual en el primer trimestre de 2026, después del récord de superficie estrenada del tercer trimestre de 2025. Es decir: <strong>en 2026–2027 se termina poco</strong>, en buena parte como reflejo de los años de pocos permisos (2022–2024). En cambio, <strong>lo que se está aprobando ahora va a llegar al mercado entre 2028 y 2029</strong>, sobre todo en Palermo, Caballito, Belgrano, Núñez y Villa Crespo. Para quien compra o vende, el horizonte de tiempo cambia la estrategia.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 05: COSTO -->
+<div class="seccion seccion-blanca">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <div>
+      <div class="sec-titulo">El costo de <strong>construir</strong></div>
+      <div class="sec-desc">Construir en Buenos Aires nunca fue tan caro en dólares en la última década. Esto define qué proyectos cierran, dónde, y a qué precio sale el pozo.</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid g4">
+    <div class="kpi"><div class="kpi-label">Costo directo CABA</div><div class="kpi-val">USD 1.100</div><div class="kpi-note">por m² · septiembre 2026</div></div>
+    <div class="kpi"><div class="kpi-label">Suba en dólares</div><div class="kpi-val rojo">+125%</div><div class="kpi-note">desde noviembre 2023</div></div>
+    <div class="kpi"><div class="kpi-label">Precio de venta en pozo</div><div class="kpi-val azul">USD 3.141</div><div class="kpi-note">por m² · promedio CABA</div></div>
+    <div class="kpi"><div class="kpi-label">Incidencia del costo</div><div class="kpi-val oro">35%</div><div class="kpi-note">del precio de venta (21–24% en nov-2023)</div></div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-label">Costo directo de construcción por ciudad · USD/m² · sept. 2026</div>
+      <div class="chart-wrap"><canvas id="ch-costo"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-label">Incidencia del costo de obra sobre el precio de venta en pozo · CABA</div>
+      <div class="chart-wrap"><canvas id="ch-incidencia"></canvas></div>
+    </div>
+  </div>
+  <div class="chart-src" style="margin-top:-12px;margin-bottom:16px">Fuente: Observatorio Federal de Acceso a la Vivienda Argentina (OFAVA), informe nov-2026, vía Informe Construcción. Nov-2023: rango 21–24% en las principales ciudades (se grafica el punto medio).</div>
+
+  <div class="alert a-amarillo">
+    <span class="alert-ico">🏗️</span>
+    <div>
+      <div class="alert-titulo">Qué significa que el costo sea el 35% del precio</div>
+      <div class="alert-body">En el índice de costos en dólares, la <strong>mano de obra</strong> es lo que más subió (índice 280 vs. 164 de materiales, base nov-2023 = 100). Con márgenes más finos, el desarrollador tiene menos espacio para bajar precios del pozo y es mucho más exigente con el <strong>precio del terreno</strong>: el lote tiene que "cerrar" en la cuenta. Los máximos históricos de esta relación fueron 39,6% (mayo 2016) y 35,7% (diciembre 2017); hoy estamos muy cerca. Por eso el pozo en CABA difícilmente se abarate en el corto plazo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 06: DEMANDA -->
+<div class="seccion">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <div>
+      <div class="sec-titulo">Y del otro lado: <strong>la demanda</strong></div>
+      <div class="sec-desc">Para entender si más oferta futura presiona o no los precios, hay que mirar cuántas operaciones se concretan hoy.</div>
+    </div>
+  </div>
+  <div class="kpi-grid g4">
+    <div class="kpi"><div class="kpi-label">Escrituras ene–oct 2026</div><div class="kpi-val">54.971</div><div class="kpi-note">−2,8% vs. 2025 · nivel alto</div></div>
+    <div class="kpi"><div class="kpi-label">Escrituras octubre</div><div class="kpi-val">6.776</div><div class="kpi-note">5° mejor octubre de la serie</div></div>
+    <div class="kpi"><div class="kpi-label">Con hipoteca · octubre</div><div class="kpi-val">1.208</div><div class="kpi-note">−19,5% interanual</div></div>
+    <div class="kpi"><div class="kpi-label">Peso del crédito</div><div class="kpi-val azul">≈ 18%</div><div class="kpi-note">de las compraventas de octubre</div></div>
+  </div>
+  <div class="alert a-gris">
+    <span class="alert-ico">⚖️</span>
+    <div>
+      <div class="alert-titulo">Mercado activo, crédito todavía acotado</div>
+      <div class="alert-body">La cantidad de compraventas en CABA se mantiene en niveles históricamente altos, aunque levemente por debajo de 2025. El crédito hipotecario, que fue el motor del año pasado, aporta menos operaciones. Con la oferta nueva llegando recién en 2028, el equilibrio de los próximos dos años va a depender más del crédito y de la estabilidad que de los permisos.</div>
+    </div>
+  </div>
+  <div class="chart-src">Fuente: Colegio de Escribanos de la Ciudad de Buenos Aires (informe de octubre 2026).</div>
+</div>
+
+<!-- 07: COMPRADORES -->
+<div class="seccion seccion-blanca">
+  <div class="sec-header">
+    <span class="sec-num">07</span>
+    <div>
+      <span class="sec-tag t-comp">Para compradores</span>
+      <div class="sec-titulo">Si estás por <strong>comprar</strong></div>
+      <div class="sec-desc">Más proyectos en carpeta significan más opciones en pozo hoy y más competencia entre unidades a estrenar dentro de dos o tres años.</div>
+    </div>
+  </div>
+  <div class="check-grid">
+    <div class="check"><div class="check-n">1</div><div><div class="check-t">El pozo vuelve a ser una opción</div><div class="check-d">Hay más proyectos lanzándose, sobre todo en Palermo, Caballito, Villa Crespo, Belgrano y Núñez. Permite financiar en cuotas durante la obra, a cambio de esperar y asumir riesgo de ejecución.</div></div></div>
+    <div class="check"><div class="check-n">2</div><div><div class="check-t">Verificá el permiso antes de señar</div><div class="check-d">Pedí el número de expediente y confirmá que el permiso esté aprobado, no solo "presentado". Revisá que el proyecto coincida con lo registrado (m², pisos, unidades).</div></div></div>
+    <div class="check"><div class="check-n">3</div><div><div class="check-t">El desarrollador importa más que el render</div><div class="check-d">Obras entregadas, plazos cumplidos, estructura legal (fideicomiso al costo o precio cerrado), índice de ajuste de cuotas y qué pasa si la obra se demora.</div></div></div>
+    <div class="check"><div class="check-n">4</div><div><div class="check-t">Compará contra el usado bien ubicado</div><div class="check-d">Con el pozo en torno a USD 3.100/m² y costos altos, un usado en buen estado y bien ubicado suele ganar en precio por m² y se habita hoy. Hacé la cuenta completa: precio, plazo, ajustes y gastos.</div></div></div>
+  </div>
+</div>
+
+<!-- 08: VENDEDORES -->
+<div class="seccion">
+  <div class="sec-header">
+    <span class="sec-num">08</span>
+    <div>
+      <span class="sec-tag t-vend">Para propietarios</span>
+      <div class="sec-titulo">Si estás por <strong>vender</strong></div>
+      <div class="sec-desc">Los permisos te dicen quién está comprando, dónde, y contra qué vas a competir dentro de dos años.</div>
+    </div>
+  </div>
+  <div class="check-grid">
+    <div class="check"><div class="check-n t-vend-n">1</div><div><div class="check-t">Casas, PH y lotes: hay comprador desarrollador</div><div class="check-d">Con más proyectos medianos en carpeta, los terrenos con buena capacidad constructiva en barrios con demanda son muy buscados. El valor no lo define la casa, sino <strong>cuántos m² vendibles permite el Código</strong> en ese lote.</div></div></div>
+    <div class="check"><div class="check-n t-vend-n">2</div><div><div class="check-t">Conocé el potencial antes de negociar</div><div class="check-d">Un análisis de prefactibilidad (alturas, FOT, plancheta urbanística, capacidad constructiva) te da la posición de fuerza. Sin ese dato, quien pone el precio es el desarrollador.</div></div></div>
+    <div class="check"><div class="check-n t-vend-n">3</div><div><div class="check-t">Departamentos: la competencia llega en 2028</div><div class="check-d">En los barrios con más permisos, la oferta a estrenar va a crecer en dos o tres años. Mientras tanto se termina poco: hoy el usado bien posicionado compite con menos producto nuevo.</div></div></div>
+    <div class="check"><div class="check-n t-vend-n">4</div><div><div class="check-t">Tasá con cierres, no con avisos</div><div class="check-d">El valor de referencia no es lo que piden los vecinos ni el precio de lista del pozo, sino lo que efectivamente se pagó en operaciones comparables cerradas.</div></div></div>
+  </div>
+</div>
+
+<!-- 09: CONCLUSIONES -->
+<div class="seccion seccion-blanca">
+  <div class="sec-header">
+    <span class="sec-num">09</span>
+    <div>
+      <div class="sec-titulo"><strong>Conclusiones</strong></div>
+      <div class="sec-desc">Lo que dejan los permisos de obra de 2026 en la Ciudad de Buenos Aires.</div>
+    </div>
+  </div>
+  <div class="conc-grid">
+    <div class="conc-item"><div class="conc-num" style="color:#1a7a4a">2,28 M</div><div class="conc-lbl">m² de obra nueva en 12 meses</div><div class="conc-desc">Por encima del promedio de las últimas dos décadas. La construcción privada en CABA se reactivó de verdad.</div></div>
+    <div class="conc-item"><div class="conc-num" style="color:#c0392b">−25%</div><div class="conc-lbl">sep–oct vs. 2025</div><div class="conc-desc">El impulso del primer semestre se moderó. El año cierra positivo, pero sin la aceleración que sugerían los primeros meses.</div></div>
+    <div class="conc-item"><div class="conc-num" style="color:#1F4E79">88,5%</div><div class="conc-lbl">es vivienda multifamiliar</div><div class="conc-desc">Edificios de departamentos, con proyectos más numerosos y algo más chicos: el lote barrial vuelve a ser protagonista.</div></div>
+    <div class="conc-item"><div class="conc-num" style="color:#1a7aff">17%</div><div class="conc-lbl">de la obra nueva en Palermo</div><div class="conc-desc">Concentración récord en el norte y crecimiento fuerte en Caballito y Villa Crespo. El sur sigue rezagado.</div></div>
+    <div class="conc-item"><div class="conc-num" style="color:#a8862f">35%</div><div class="conc-lbl">incidencia del costo de obra</div><div class="conc-desc">Cerca del máximo histórico. Poco margen para que el pozo baje y más exigencia sobre el precio del terreno.</div></div>
+    <div class="conc-item"><div class="conc-num" style="color:#52514e">2028</div><div class="conc-lbl">llega la nueva oferta</div><div class="conc-desc">Corto plazo con pocas entregas; a partir de 2028, más unidades a estrenar en los barrios que hoy lideran los permisos.</div></div>
+  </div>
+  <div class="sep"></div>
+  <div class="alert a-verde">
+    <span class="alert-ico">✅</span>
+    <div>
+      <div class="alert-titulo">La lectura de fondo</div>
+      <div class="alert-body">Los permisos muestran un mercado que <strong>volvió a apostar a CABA</strong>, pero de forma selectiva: solo donde el m² se vende lo suficientemente caro para cubrir costos récord en dólares. Para quien tiene una casa, un PH o un lote en esos barrios, es un buen momento para conocer el potencial constructivo de su propiedad. Para quien compra, el pozo vuelve a ser una alternativa válida, siempre con los chequeos técnicos y legales correspondientes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FUENTES -->
+<div class="seccion">
+  <div class="sec-header">
+    <span class="sec-num">—</span>
+    <div>
+      <div class="sec-titulo">Fuentes y <strong>metodología</strong></div>
+    </div>
+  </div>
+  <ul class="fuentes">
+    <li><a href="https://www.camarco.org.ar/indicador/superficie-cubierta-caba-serie-desde-2014-mensual/" target="_blank">Cámara Argentina de la Construcción (CAC)</a> — Superficie cubierta permisada en CABA, serie mensual (sobre datos del GCBA). Actualización 30/11/2026, datos hasta octubre 2026.</li>
+    <li><a href="https://tejidourbano.org.ar/informes/permisos-de-obra-en-la-ciudad-autonoma-de-buenos-aires-en-el-primer-semestre-2026/" target="_blank">Fundación Tejido Urbano</a> — Permisos de obra en CABA, 1° semestre 2026 (en base a DGEyC – GCBA): destino, comunas, barrios, promedio 2006–2025.</li>
+    <li><a href="https://www.informeconstruccion.com/noticias/2026/11/24/9792-construccion-los-permisos-crecen-pero-los-costos-en-dolares-alcanzan-los-maximos-historicos" target="_blank">Informe Construcción (24/11/2026)</a> — Datos de permisos de INDEC (ene–sep 2026, por barrio) y costos de OFAVA.</li>
+    <li>Buenos Aires Data — dataset "Obras registradas" (trámites al 21/10/2026): cantidad de permisos y planos de PH del 3° trimestre.</li>
+    <li><a href="https://www.colegio-escribanos.org.ar/?p=145849" target="_blank">Colegio de Escribanos de la Ciudad de Buenos Aires</a> — Escrituras de compraventa, octubre 2026.</li>
+    <li><a href="https://mundoempresarial.ar/?p=35107" target="_blank">Alianza Urbana (vía Mundo Empresarial)</a> — Inspecciones finales de obra, 1° trimestre 2026. Estimaciones del sector, no estadística oficial.</li>
+  </ul>
+  <div class="alert a-gris" style="margin-top:14px">
+    <span class="alert-ico">📏</span>
+    <div><div class="alert-body"><strong>Criterios:</strong> las variaciones interanuales se calculan sobre <strong>obra nueva</strong> para evitar el efecto de la incorporación de ampliaciones al registro desde agosto de 2025. La superficie permisada indica intención de construir: no todos los permisos se ejecutan ni en los mismos plazos. Las cifras mensuales pueden tener revisiones posteriores de la fuente.</div></div>
+  </div>
+</div>
+
+<!-- PÁGINA CONTACTO -->
+<div class="contacto-page">
+
+  <div class="contacto-hero">
+    <img src="https://raw.githubusercontent.com/matiasleiblich/informes/main/IMG/Fotoportada.jpg" alt="Matías Leiblich" style="width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid #1a7aff55;flex-shrink:0">
+    <div>
+      <div class="contacto-nombre">Matías Leiblich</div>
+      <div class="contacto-titulo">Ingeniero Civil · Real Estate</div>
+      <div class="contacto-bio">Soy Ingeniero Civil (UBA) y asesor en Real Estate. Mi enfoque combina el análisis técnico de cada inmueble con el estudio de las condiciones actuales del mercado, lo que permite elaborar valuaciones objetivas y fundamentadas. Cada tasación se realiza considerando las características particulares de la propiedad, los antecedentes de operaciones comparables y la dinámica vigente de la oferta y la demanda.</div>
+      <div class="contacto-redes">
+        <a class="red-btn" href="https://wa.me/5491161737552" target="_blank">📱 WhatsApp</a>
+        <a class="red-btn" href="mailto:matiasleiblich@deinmobiliarios.com" target="_blank">✉️ Mail</a>
+        <a class="red-btn" href="https://linkedin.com/in/matias-leiblich" target="_blank">💼 LinkedIn</a>
+        <a class="red-btn" href="https://www.instagram.com/tutemudas" target="_blank">📷 @tutemudas</a>
+        <a class="red-btn" href="https://whatsapp.com/channel/0029VbBiYGGLCoWvqOOv4y1O" target="_blank">📢 Canal WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4b5a6e;margin-bottom:16px;font-weight:600">Datos de contacto</div>
+  <div class="contacto-contacto">
+    <div class="contacto-dato">
+      <div class="contacto-dato-label">Teléfono / WhatsApp</div>
+      <a class="contacto-dato-val" href="https://wa.me/5491161737552" target="_blank" style="text-decoration:none">11-6173-7552</a>
+    </div>
+    <div class="contacto-dato">
+      <div class="contacto-dato-label">Email</div>
+      <a class="contacto-dato-val" href="mailto:matiasleiblich@deinmobiliarios.com" target="_blank" style="text-decoration:none;font-size:11px">matiasleiblich@deinmobiliarios.com</a>
+    </div>
+    <div class="contacto-dato">
+      <div class="contacto-dato-label">Web</div>
+      <a class="contacto-dato-val" href="https://matiasleiblich.com" target="_blank" style="text-decoration:none">matiasleiblich.com</a>
+    </div>
+  </div>
+
+  <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#4b5a6e;margin-bottom:16px;font-weight:600">¿Cómo puedo ayudarte?</div>
+  <div class="contacto-grid">
+
+    <div class="contacto-card">
+      <div class="contacto-card-ico">📐</div>
+      <div class="contacto-card-titulo">¿Tenés una casa, PH o lote en CABA?</div>
+      <div class="contacto-card-desc">Análisis de indicadores urbanísticos y potencial constructivo: cuántos m² permite el Código y cuánto vale tu terreno para un desarrollador.</div>
+      <div class="contacto-links">
+        <a class="contacto-link" href="https://wa.me/5491161737552?text=Hola%20Matias.%20Vi%20el%20informe%20de%20permisos%20de%20obra%20y%20quisiera%20un%20analisis%20de%20prefactibilidad%20para%20mi%20propiedad." target="_blank">
+          📐 Solicitar análisis <span class="contacto-link-arrow">→</span>
+        </a>
+        <a class="contacto-link" href="https://wa.me/5491161737552?text=Hola%20Matias.%20Quisiera%20que%20coordinemos%20una%20reunion." target="_blank">
+          📅 Agendar reunión <span class="contacto-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contacto-card">
+      <div class="contacto-card-ico">🏠</div>
+      <div class="contacto-card-titulo">¿Necesitás ayuda con tu operación?</div>
+      <div class="contacto-card-desc">Asesoramiento personalizado para compradores y vendedores en CABA y GBA.</div>
+      <div class="contacto-links">
+        <a class="contacto-link" href="https://wa.me/5491161737552?text=Hola%20Matias.%20Quisiera%20recibir%20asesoramiento%20para%20analizar%20la%20venta%20de%20una%20propiedad." target="_blank">
+          💰 Quiero vender <span class="contacto-link-arrow">→</span>
+        </a>
+        <a class="contacto-link" href="https://wa.me/5491161737552?text=Hola%20Matias.%20Quisiera%20recibir%20asesoramiento%20para%20analizar%20una%20operacion%20de%20compra." target="_blank">
+          🏠 Quiero comprar <span class="contacto-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contacto-card">
+      <div class="contacto-card-ico">🔍</div>
+      <div class="contacto-card-titulo">¿Evaluás comprar en pozo?</div>
+      <div class="contacto-card-desc">Revisión técnica del proyecto, del permiso y del desarrollador antes de firmar. Visión de ingeniero durante todo el proceso.</div>
+      <div class="contacto-links">
+        <a class="contacto-link" href="https://wa.me/5491161737552?text=Hola%20Matias.%20Estoy%20evaluando%20comprar%20en%20pozo%20y%20quisiera%20recibir%20asesoramiento." target="_blank">
+          🔍 Recibir asesoramiento <span class="contacto-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contacto-card">
+      <div class="contacto-card-ico">📚</div>
+      <div class="contacto-card-titulo">Herramientas y recursos gratuitos</div>
+      <div class="contacto-card-desc">Calculadora de gastos, cartera de propiedades y biblioteca de guías para compradores, vendedores e inversores.</div>
+      <div class="contacto-links">
+        <a class="contacto-link" href="https://matiasleiblich.com/calculadora-inmobiliaria" target="_blank">
+          🧮 Calculadora inmobiliaria <span class="contacto-link-arrow">→</span>
+        </a>
+        <a class="contacto-link" href="https://matiasleiblich.com/cartera" target="_blank">
+          🏘 Cartera de propiedades <span class="contacto-link-arrow">→</span>
+        </a>
+        <a class="contacto-link" href="https://drive.google.com/drive/folders/1el9JGp-ROZrFCmeo2ruf0rJneN-WWf4z?usp=sharing" target="_blank">
+          📖 Biblioteca de guías <span class="contacto-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="border-top:1px solid #2a3a50;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#f0f1f3">Matías Leiblich</div>
+      <div style="font-size:10px;color:#4b5a6e;margin-top:2px">Diciembre 2026</div>
+    </div>
+    <div style="font-size:10px;color:#4b5a6e;text-align:right">
+      Fuentes: CAC · GCBA · Tejido Urbano · INDEC · OFAVA · Colegio de Escribanos CABA
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div><strong>Matías Leiblich</strong> · Ingeniero Civil · Real Estate · <a class="tel" href="https://wa.me/5491161737552" target="_blank">11-6173-7552</a></div>
+  <div style="text-align:right;font-size:10px;color:#4b5563">Permisos de obra · Ciudad de Buenos Aires · Datos a octubre 2026 · Publicado diciembre 2026</div>
+</div>
+
+<script>
+Chart.defaults.font.family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+Chart.defaults.color='#898781';
+const fmt=n=>n.toLocaleString('es-AR');
+const opts=(extra={})=>({plugins:{legend:{display:false}},responsive:true,maintainAspectRatio:false,...extra});
+
+// Obra nueva mensual (m²) — CAC sobre GCBA
+const MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const NN={
+ 2024:[140179,150534,127606,114414,133966,139129,161638,155830,111930,174383,139150,190467],
+ 2025:[165181,156578,242003,151432,117776,168849,167820,135846,158431,171798,269757,210100],
+ 2026:[309863,125574,186307,147808,181916,210771,196183,193643,111745,134653,null,null]
+};
+
+new Chart(document.getElementById('ch-mensual'),{type:'bar',
+ data:{labels:MESES,datasets:[
+  {label:'2024',data:NN[2024],backgroundColor:'#d3d1c7',borderWidth:0},
+  {label:'2025',data:NN[2025],backgroundColor:'#76b7b2',borderWidth:0},
+  {label:'2026',data:NN[2026],backgroundColor:'#1a7aff',borderWidth:0}]},
+ options:{...opts(),plugins:{legend:{display:true,position:'top',align:'end',labels:{boxWidth:12,font:{size:10}}},tooltip:{callbacks:{label:c=>c.raw==null?`${c.dataset.label}: sin dato aún`:`${c.dataset.label}: ${fmt(c.raw)} m²`}}},
+  scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>(v/1000)+'k'},grid:{color:'#f0efea'}}}}});
+
+// 12 meses móviles (desde dic-2024)
+const MOVL=['Dic 24','Ene 25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic 25','Ene 26','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct 26'];
+const MOV=[1739226,1764228,1770272,1884669,1921687,1905497,1935217,1941399,1921415,1967916,1965331,2095938,2115571,2260253,2229249,2173553,2169929,2234069,2275991,2304354,2362151,2315465,2278320];
+new Chart(document.getElementById('ch-movil'),{type:'line',
+ data:{labels:MOVL,datasets:[
+  {label:'Obra nueva 12 meses',data:MOV.map(v=>v/1e6),borderColor:'#1a7aff',backgroundColor:'#1a7aff18',fill:true,tension:.3,pointRadius:0,borderWidth:2},
+  {label:'Promedio 2006–2025',data:MOV.map(()=>2.013),borderColor:'#c9a84c',borderDash:[5,4],pointRadius:0,borderWidth:1.5}]},
+ options:{...opts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw.toFixed(2).replace('.',',')} M m²`}}},
+  scales:{x:{grid:{display:false},ticks:{font:{size:9},maxRotation:0,autoSkip:true,maxTicksLimit:8}},y:{min:1.6,max:2.5,ticks:{callback:v=>v.toFixed(1).replace('.',',')+' M'},grid:{color:'#f0efea'}}}}});
+
+// Períodos
+new Chart(document.getElementById('ch-periodos'),{type:'bar',
+ data:{labels:['1° semestre','3° trimestre','Sep–Oct'],datasets:[
+  {label:'2024',data:[805.8,429.4,286.3],backgroundColor:'#d3d1c7',borderWidth:0},
+  {label:'2025',data:[1001.8,462.1,330.2],backgroundColor:'#76b7b2',borderWidth:0},
+  {label:'2026',data:[1162.2,501.6,246.4],backgroundColor:'#1a7aff',borderWidth:0}]},
+ options:{...opts(),plugins:{legend:{display:true,position:'top',align:'end',labels:{boxWidth:12,font:{size:10}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw.toFixed(1).replace('.',',')} mil m²`}}},
+  scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#f0efea'}}}}});
+
+// Destino
+new Chart(document.getElementById('ch-destino'),{type:'doughnut',
+ data:{labels:['Multivivienda (departamentos)','Univivienda (casas)','No residencial'],datasets:[{data:[1027543,14083,119613],backgroundColor:['#1a7aff','#c9a84c','#76b7b2'],borderWidth:2,borderColor:'#fff'}]},
+ options:{plugins:{legend:{position:window.innerWidth<600?'bottom':'right',labels:{font:{size:10},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.label}: ${fmt(c.raw)} m² (${(c.raw/1161239*100).toFixed(1).replace('.',',')}%)`}}},responsive:true,maintainAspectRatio:false,cutout:'58%'}});
+
+// No residencial
+const NR=[['Adm., banca y finanzas',40012],['Depósitos y galpones',22558],['Comercio',16358],['Educación',13269],['Otros rubros',11009],['Hotelería',9069],['Deportes',4386],['Salud',1651]];
+new Chart(document.getElementById('ch-nores'),{type:'bar',
+ data:{labels:NR.map(r=>r[0]),datasets:[{data:NR.map(r=>r[1]),backgroundColor:'#4e79a7',borderWidth:0}]},
+ options:{...opts(),indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' m²'}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>(v/1000)+'k'},grid:{color:'#f0efea'}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+
+// Comunas
+new Chart(document.getElementById('ch-comunas'),{type:'bar',
+ data:{labels:['Comuna 14','Comuna 13','Comuna 6'],datasets:[
+  {label:'1° sem. 2025',data:[9,24,5],backgroundColor:'#d3d1c7',borderWidth:0},
+  {label:'1° sem. 2026',data:[17,15,9],backgroundColor:['#1a7aff','#c0392b','#1a7aff'],borderWidth:0}]},
+ options:{...opts(),plugins:{legend:{display:true,position:'top',align:'end',labels:{boxWidth:12,font:{size:10}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}% de la obra nueva`}}},
+  scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>v+'%'},grid:{color:'#f0efea'}}}}});
+
+// Costo por ciudad
+new Chart(document.getElementById('ch-costo'),{type:'bar',
+ data:{labels:['CABA','Mendoza','Córdoba','Santa Fe','Rosario'],datasets:[{data:[1100,1044,689,681,675],backgroundColor:['#1a7aff','#76b7b2','#76b7b2','#76b7b2','#76b7b2'],borderWidth:0}]},
+ options:{...opts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'USD '+fmt(c.raw)+'/m²'}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>'USD '+v},grid:{color:'#f0efea'}}}}});
+
+// Incidencia
+new Chart(document.getElementById('ch-incidencia'),{type:'bar',
+ data:{labels:['May 2016\n(máx.)','Dic 2017','Nov 2023','Sep 2026'],datasets:[{data:[39.6,35.7,22.5,35],backgroundColor:['#d3d1c7','#d3d1c7','#76b7b2','#c9a84c'],borderWidth:0}]},
+ options:{...opts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataIndex===2?'Rango 21–24% (punto medio)':c.raw.toString().replace('.',',')+'% del precio de venta'}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,max:45,ticks:{callback:v=>v+'%'},grid:{color:'#f0efea'}}}}});
+</script>
+
+</body>
+</html>
