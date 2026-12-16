@@ -280,31 +280,43 @@ tr.destacada td{background:#eff4ff}
     <span class="sec-num">01</span>
     <div>
       <div class="sec-titulo"><strong>El mercado</strong> hoy</div>
-      <div class="sec-desc">CABA · Colegio de Escribanos · Noviembre 2026</div>
+      <div class="sec-desc">CABA · Colegio de Escribanos · escrituras hasta octubre 2026</div>
     </div>
   </div>
   <div class="mercado-stats">
-    <div class="mstat"><div class="mstat-num">110.615</div><div class="mstat-label">Avisos publicados hoy</div></div>
     <div class="mstat">
-      <div class="mstat-num">5.784</div>
-      <div class="mstat-label">Escrituras promedio / mes</div>
-      <div class="mstat-sub">Total últ. 12 meses: 69.410</div>
+      <div class="mstat-num">106.065</div>
+      <div class="mstat-label">Avisos publicados hoy</div>
+      <div class="mstat-sub">CABA · todos los tipos · 2024: 100.185</div>
     </div>
-    <div class="mstat mstat-hl"><div class="mstat-num">5,2%</div><div class="mstat-label">Se vende de lo publicado</div></div>
-    <div class="mstat"><div class="mstat-num">1 cada 19</div><div class="mstat-label">Avisos por operación</div></div>
+    <div class="mstat">
+      <div class="mstat-num">5.656</div>
+      <div class="mstat-label">Escrituras promedio / mes</div>
+      <div class="mstat-sub">Total últ. 12 meses: 67.867 · 10.259 con hipoteca</div>
+    </div>
+    <div class="mstat mstat-hl">
+      <div class="mstat-num">5,3%</div>
+      <div class="mstat-label">Se vende de lo publicado</div>
+      <div class="mstat-sub">2024: 3,3%</div>
+    </div>
+    <div class="mstat">
+      <div class="mstat-num">1 de cada 19</div>
+      <div class="mstat-label">Venta por aviso</div>
+      <div class="mstat-sub">2024: 1 de cada 30</div>
+    </div>
   </div>
   <div class="chart-card">
     <div class="chart-eyebrow">Escrituras realizadas · CABA</div>
     <div class="chart-title">Operaciones escrituradas y con hipoteca por mes</div>
     <div class="chart-wrap"><canvas id="cEscr"></canvas></div>
   </div>
-  <div style="font-size:11px;color:#898781;margin-top:8px;font-style:italic">Fuente: Colegio de Escribanos · Los valores de publicación no reflejan la realidad — <strong style="color:#0b0b0b">lo que importa son los precios de cierre</strong>.</div>
+  <div style="font-size:11px;color:#898781;margin-top:8px;font-style:italic">Fuente: Colegio de Escribanos. En CABA se vende más que en 2024, pero eso no alcanza para todos: <strong style="color:#0b0b0b">lo que importa son los precios de cierre</strong>, y se vende lo que está en precio y bien comercializado. Cálculo: escrituras de los últimos 12 meses ÷ 12, comparado contra los avisos activos hoy.</div>
   <div class="gba-vs">
     <div class="gba-box">
-      <div class="t">CABA · Colegio de Escribanos</div>
-      <div class="row"><span>Avisos publicados</span><b>110.615</b></div>
-      <div class="row"><span>Escrituras promedio / mes</span><b>5.784</b></div>
-      <div class="row"><span>Se vende de lo publicado</span><b style="color:#1a7aff">5,2% · 1 cada 19</b></div>
+      <div class="t">CABA · Colegio de Escribanos · a oct. 2026</div>
+      <div class="row"><span>Avisos publicados</span><b>106.065</b></div>
+      <div class="row"><span>Escrituras promedio / mes</span><b>5.656</b></div>
+      <div class="row"><span>Se vende de lo publicado</span><b style="color:#1a7aff">5,3% · 1 de cada 19</b></div>
     </div>
     <div class="gba-box" style="border-color:#f0c040;background:#fffdf5">
       <div class="t">GBA · Septiembre 2026</div>
@@ -993,9 +1005,9 @@ document.querySelectorAll('.ft img,.estado-box img').forEach(i=>i.addEventListen
 const gc='#e1e0d9',tc='#52514e',tip={backgroundColor:'#fff',borderColor:'#e1e0d9',borderWidth:1,titleColor:'#0b0b0b',bodyColor:'#52514e',padding:10};
 const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tip},scales:{x:{ticks:{color:tc,font:{size:9,family:'Inter'}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9,family:'Inter'}},grid:{color:gc}}}};
 // Escrituras (datos precargados del template)
-const escrLabels=["Ene '24","Feb '24","Mar '24","Abr '24","May '24","Jun '24","Jul '24","Ago '24","Sep '24","Oct '24","Nov '24","Dic '24","Ene '25","Feb '25","Mar '25","Abr '25","May '25","Jun '25","Jul '25","Ago '25","Sep '25","Oct '25","Nov '25","Dic '25","Ene '26","Feb '26","Mar '26","Abr '26","May '26","Jun '26"];
-const escrVals=[1882,2213,3399,3636,4599,4232,4946,5297,5157,5987,5755,7667,3645,4293,4747,5471,5610,5762,6651,6370,6998,7018,5250,7646,3423,3567,5590,5472,5435,5990];
-const hipVals=[69,79,106,114,141,115,225,416,705,944,950,1130,945,965,992,1192,1300,1216,1393,1338,1486,1501,737,888,765,592,834,609,587,765];
+const escrLabels=["Ene '24","Feb '24","Mar '24","Abr '24","May '24","Jun '24","Jul '24","Ago '24","Sep '24","Oct '24","Nov '24","Dic '24","Ene '25","Feb '25","Mar '25","Abr '25","May '25","Jun '25","Jul '25","Ago '25","Sep '25","Oct '25","Nov '25","Dic '25","Ene '26","Feb '26","Mar '26","Abr '26","May '26","Jun '26","Jul '26","Ago '26","Sep '26","Oct '26"];
+const escrVals=[1882,2213,3399,3636,4599,4232,4946,5297,5157,5987,5755,7667,3645,4293,4747,5471,5610,5762,6651,6370,6998,7018,5250,7646,3423,3567,5590,5472,5435,5990,6051,6055,6612,6776];
+const hipVals=[69,79,106,114,141,115,225,416,705,944,950,1130,945,965,992,1192,1300,1216,1393,1338,1486,1501,737,888,765,592,834,609,587,765,959,1059,1256,1208];
 new Chart(document.getElementById('cEscr'),{type:'bar',data:{labels:escrLabels,datasets:[
   {type:'bar',data:escrVals,borderRadius:3,borderSkipped:false,backgroundColor:'#1a7aff88',borderWidth:0,label:'Escrituras'},
   {type:'line',data:hipVals,borderColor:'#e05a3a',backgroundColor:'#e05a3a22',borderWidth:2,pointRadius:3,pointBackgroundColor:'#e05a3a',tension:.3,label:'Con Hipoteca'}
